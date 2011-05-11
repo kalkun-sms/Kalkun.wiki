@@ -1,5 +1,9 @@
 Before installing Kalkun, you must met all of following requirement.
 
+## Hardware
+* A computer (PC or laptop) and
+* Phone/modem, see tested phone on [gammu phone database](http://wammu.eu/phones/). 
+
 ## Operating system   
 Kalkun should works on any operating system (OS), as long as the OS can run all required software below (like apache, PHP, MySQL, gammu-smsd, etc), known works OS is Microsoft Windows, GNU/Linux distribution (Ubuntu, fedora, SLAX, etc), and Mac OS X. 
 
