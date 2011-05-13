@@ -1,8 +1,9 @@
-**Current version** is `0.2.10`
+**Current app version** is `0.3`     
+**Current schema version** is `0.2.10`
 
 Kalkun use gammu-smsd database schema with some additional tables and fields to suit the application. 
 
-See the diagram [here](https://sourceforge.net/apps/trac/kalkun/attachment/wiki/DatabaseSchema/model-0.2.10.png).
+![Database schema - 0.2.10](http://kalkun.sourceforge.net/media/images/schema/model-0.2.10.png)
 
 Tables with orange mark is derived from gammu-smsd tables. To learn description for each tables see [SMSD Database Structure](http://wammu.eu/docs/manual/smsd/tables.html).
 Tables with blue mark is kalkun original tables. 
