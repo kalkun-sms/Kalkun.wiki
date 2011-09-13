@@ -68,7 +68,15 @@ $config['multiple_modem'][1]['value'] = array('+62857890123', '+628131000112');
 
 Note that the value must be in array form, just like example above.     
 
-Other strategy that not been implemented yet is `failover` and `round robin`.
+**Round Robin**    
+You want to all modem take equal portions and in circular order.
+<pre>
+$config['multiple_modem_state'] = TRUE;
+$config['multiple_modem_strategy'] = 'round_robin';
+$config['multiple_modem'] = array('sierra', 'fasttrack');
+</pre>
+
+Other strategy that not been implemented yet is `failover`.
 
 
 ## Wait, what happen if no criteria matched on the strategy?
