@@ -11,7 +11,7 @@ Kalkun should works on any operating system (OS), as long as the OS can run all 
 Because Kalkun is web based, you need a web server to run it. Any web server will works as long as it support PHP, known works web server is apache 2, lighthttpd, nginx, and IIS. 
 
 ## PHP 5.x   
-Kalkun is built with PHP, so you need to install it with this modules enabled: mysql, hash, session, and json. cURL is optional.
+Kalkun is built with PHP, so you need to install it with this modules enabled: mysql, hash, session, mbstring, and json. cURL is optional.
 You also need php-cli to run the "daemon".   
 
 > Kalkun will check all PHP requirement (except php-cli) when you perform installation.    
