@@ -1,3 +1,39 @@
+## 0.4 (released : 2011-12-03)
+* Keyboard shortcut
+* Spam filter
+* PostgreSQL support, you must use gammu >= 1.30.0
+* Public phonebook (contact and group)
+* Multiple modem (Round Robin strategy)
+* Send to multiple groups
+* Hook-based Plugin system
+* Handle GSM special character like ^ { } \ [ ] ~ | € which count as 2 character
+* “Remember me” on login
+* Message Recover
+* Wider layout
+* Counter for incoming sms
+* Send WAP link
+* Plugin Blacklist Number
+* Feature: Enable/disable conversation grouping when list messages
+* Feature: Advanced Search
+* Feature: Add ‘recent’ and allow combination of strategy on multiple modem
+* Bugfix: User delete bug
+* Bugfix: Kalkun API
+* Various bugfix on search
+* Various bugfix on notification
+* Various bugfix on pagination
+* Translation added (Turkish, Spanish, German)
+* Bugfix: Phonebook model that not work with postgresql
+* Bugfix: Plugin SMS Member cannot send message
+* Bugfix: Outbox, users can see messages from others with same phone number
+* And others small fix.
+
+**DB change:**     
+
+* Added field `is_public` on `pbk` and `pbk_groups` table
+* Added field `in_sms_count` and rename field `sms_count` to `out_sms_count` on `sms_used` table
+* Added table `b8_wordlist` (`token`, `count`)
+* Added table `plugins` (`plugin_id`, `plugin_system_name`, `plugin_name`, `plugin_uri`, `plugin_version`, `plugin_description`, `plugin_author`, `plugin_author_uri`, `plugin_data`)
+
 ## 0.3 (released : 2011-04-18)
 * Multiple modem support
 * Canned response aka SMS Template
