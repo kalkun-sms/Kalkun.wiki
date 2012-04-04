@@ -13,6 +13,8 @@ On top dock, you can see "Status".
 If your smsd is down, it will shown in red text.
 Note: notification area is auto-refresh, you don't need refresh it manually. 
 
-## When i can find gammu database schema?      
-You can find it on gammu source code.
+## Where can I find the gammu database schema?      
+Depends on how you installed gammu:
 
+* If you compiled it yourself it should be in gammu/docs/sql/
+* Debian hides it in /usr/share/doc/gammu/examples/sql/
