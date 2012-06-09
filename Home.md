@@ -16,13 +16,9 @@ On this page, you will find any information related to Kalkun project.
 * Doesn't read all SMS one by one really sucks? We use [[Conversation]].
 * Have more than one phone/modem? [[Multiple Modem]] is right for you.
 * Send SMS repeatedly with [[SMS Bomber]].
-* Want to create SMS-based community? [[SMS Member]] will help you.
-* Want to forward [[SMS to Email]]?
 * Add [[SMS Advertise]] to your message.
 * Tired to type the same SMS again and again? [[SMS Template]] is the one you need.
-* Want to create your own program but don't want to touch Kalkun code? [[External Script]] is the solution.
 * Let's kick spammer with [[Spam Filter]].
-* Answer SMS automatically with [[Simple Autoreply]].
 * Send SMS from other application using it's simple [[API]].
 
 ### Developer Section     
@@ -33,3 +29,7 @@ On this page, you will find any information related to Kalkun project.
 * How to write a plugin
 * [[Server Alert]] 
 * [[Blacklist Number]]
+* Want to create SMS-based community? [[SMS Member]] will help you.
+* Answer SMS automatically with [[Simple Autoreply]].
+* Want to forward [[SMS to Email]]?
+* Want to create your own program but don't want to touch Kalkun code? [[External Script]] is the solution.
