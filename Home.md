@@ -21,15 +21,15 @@ On this page, you will find any information related to Kalkun project.
 * Let's kick spammer with [[Spam Filter]].
 * Send SMS from other application using it's simple [[API]].
 
-### Developer Section     
-* Preface
-* [[Database Schema]]
-
 ### Plugin     
-* How to write a plugin
-* [[Server Alert]] 
-* [[Blacklist Number]]
+* Monitor your server/ service with [[Server Alert]] 
+* Block evils number with [[Blacklist Number]]
 * Want to create SMS-based community? [[SMS Member]] will help you.
 * Answer SMS automatically with [[Simple Autoreply]].
 * Want to forward [[SMS to Email]]?
 * Want to create your own program but don't want to touch Kalkun code? [[External Script]] is the solution.
+
+### Developer Section     
+* Preface
+* [[Database Schema]]
+* How to write a plugin
