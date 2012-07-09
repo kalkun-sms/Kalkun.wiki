@@ -20,6 +20,7 @@ On this page, you will find any information related to Kalkun project.
 * Tired to type the same SMS again and again? [[SMS Template]] is the one you need.
 * Let's kick spammer with [[Spam Filter]].
 * Send SMS from other application using it's simple [[API]].
+* Personalize your SMS with [[SMS Merge]].
 
 ### Plugin     
 * Monitor your server/ service with [[Server Alert]] 
