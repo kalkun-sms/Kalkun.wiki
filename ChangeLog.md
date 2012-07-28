@@ -1,3 +1,61 @@
+## 0.6 (released : 2012-07-28)
+* Changes: max sms sent by minute (Issue #66)
+* Changes: send and repeat on compose
+* Changes: add phone number on compose contact autocomplete
+* Changes: implement recover my password (Issue #69)
+* Changes: added CUBRID database driver and schema
+* Changes: add simple REST API server plugin for sending sms (Issue #76)
+* Changes: add simple xmlrpc server plugin for sending sms (Issue #18)
+* Changes: add simple jsonrpc server plugin for sending sms (Issue #18)
+* Changes: add support for non-login controller/ plugin
+* Changes: added plugin sms_to_xmpp
+* Changes: move view-js-plugin to their own directory
+* Changes: Implemented plugin SMS to wordpress (Issue #75)
+* Changes: use database transaction on move_messages (Issue #72 #73)
+* Changes: Fixed shorttag php (Issue #70)
+* Changes: remove tolower from tokeninput
+* Changes: add missing group_by function for pgsql
+* Changes: Add new paramater ‘time’ on external script plugin
+* Implemented Play notification sound when new sms arrived (Issue #57)
+* Add notification when delete messages
+* Bugfix: add default paramater/ value on get_phonebook, compose_process. Use typecast instead convert string to array
+* Changes: Implemented Inbox Routing based on phonebook (Issue #36)
+* Changes: parameters on convert_phonenumber function now become array
+* Changes: Implemented country code on user setting (Issue #58)
+* Merge branch ‘devel’ of github.com:back2arie/Kalkun into devel
+* Changes: Username limitation validation message (Issue #61)
+* Added: Finnish Translation
+* Added French Translation
+
+**DB change:**     
+
+* Added field `country_code` on `user_settings` table
+* Added table `user_forgot_password` (`id_user`, `token`, `valid_until`)
+
+## 0.5 (released : 2012-05-01)
+* Changes: fix plugins pgsql structure
+* Bugfix: b8 spam AR use where_in instead of manual sql
+* Changes: truncate sql upgrade file
+* Changes: fixed protect identifier issue on phonebook model
+* Changes: bugfix on trash, show message from other user with same phone number
+* Changes: implemented frontend for share message (issue #37)
+* Changes: Implemented Plugin SMS to Twitter (Issue #49)
+* Changes: Implemented multiple inbox master
+* Changes: Added phonebook.contact.get, Added plugin phonebook ldap (Issue #14)
+* Changes: Bugfix hook for contact menu
+* Changes: add hook for phonebook contact menu, add plugin phonebook_lookup
+* Changes: Add title attribute on conversation list
+* Changes: Plugin server alert fix (issue #41)
+* Changes: Admin user now see statistic from all user (issue #38)
+* Changes: Add hook for outgoing message, plugin blacklist number now support block outgoing message
+* Changes: Kalkun logo is now clickable to load notification
+* Issue #42: Remove Contacts in Group-View
+* Changes: Added feature sms merge
+* Fixed: bug sqlite schema
+* German translation enhanced
+* Cleanup + Update notification fade for Issue #28
+* Temp_Bugfix : Issue #28 || TODO: All requests should be made in a single post request.
+
 ## 0.4 (released : 2011-12-03)
 * Keyboard shortcut
 * Spam filter
