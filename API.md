@@ -1,11 +1,7 @@
 ## What is it good for?
 Let say that you have some application like Point Of Sale, SAP, ERP, or other application that contains information about your client or friends, and somehow you want to reach them via SMS. OK, you have install Kalkun and it’s runs well, but how you send SMS with contact from other application? add/import it to Kalkun phonebook? Hmmm, it’s OK if you have only a few contact, but how about hundred or thousand contact? Your data will become redundant and hard to maintain.        
 
-So, maybe a better way is using "independent protocol" that allow applications communicate each other, known as web service, we’ve planning using REST to implement it. But it’s under (very slow) development and we need some more time to finish it.
-
-But, right now, we’ve implemented (actually, experimental one) a way for your application to communicate to Kalkun through PHP cURL. Let’s see how to use it.
-
-## How to use it?
+## Base PHP API
 It is pretty easy, you just need to include `Kalkun_API.php` file (located on `scripts/cURL/`) and send some parameters and done.     
 
 <pre>
@@ -40,3 +36,51 @@ As you can see, all you need is to change the config parameters based on your co
 That's it!   
 
 > Note: This only works on PHP script, of course you can use it (with some modification) with other language that support cURL or standard POST method.
+
+## REST API
+This API can be used via simple HTTP GET method, for example:
+<pre>
+http://kalkun-url/index.php/plugin/rest_api/send_sms?phoneNumber=123456&message=testing
+</pre>
+
+> Note: This is a plugin, you need to enable before use it.
+
+## XMLRPC
+Sample XMLRPC client call using CodeIgniter XML-RPC Classes:
+
+<pre>
+$this->load->library('xmlrpc');
+$server_url = site_url('http://kalkun-url/index.php/plugin/xmlrpc/send_sms');		
+		
+$this->xmlrpc->server($server_url, 80);
+$this->xmlrpc->method('send_sms');
+$this->xmlrpc->set_debug(TRUE);
+		
+$request = array('1234', 'Testing XMLRPC');
+$this->xmlrpc->request($request);
+
+if (!$this->xmlrpc->send_request())
+{
+    echo $this->xmlrpc->display_error();
+}
+else
+{
+    print_r($this->xmlrpc->display_response());
+}
+</pre>
+
+> Note: This is a plugin, you need to enable before use it.
+
+## JSONRPC
+Sample HTTP POST method call:
+<pre>
+http://kalkun-url/index.php/plugin/jsonrpc/send_sms
+</pre>
+
+And the body:
+<pre>
+{"method":"sms.send_sms", "params":{"phoneNumber":"1234","message":"Testing JSONRPC"}}
+</pre>
+
+> Note: This is a plugin, you need to enable before use it.
+> Sample JSONRPC client call using Firefox RESTClient: http://azhari.harahap.us/2012/07/sample-jsonrpc-client-call-using-firefox-restclient/
