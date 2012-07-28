@@ -31,6 +31,6 @@ On this page, you will find any information related to Kalkun project.
 * Want to create your own program but don't want to touch Kalkun code? [[External Script]] is the solution.
 
 ### Developer Section     
-* Preface
+* [[Preface]] 
 * [[Database Schema]]
 * [[Howto write plugin]]
