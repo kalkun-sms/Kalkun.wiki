@@ -16,3 +16,8 @@ then, this sms will route to john inbox.
 If no @username match on the system, the message will be routed to **Inbox Master**, default value is '1', means you're first user ID on the system created by Kalkun, you can change it on [[Configuration]]. 
 
 > **Note:** you can't delete Inbox Master user, if you want to delete it, you must assign Inbox Master to somebody else, then delete it. 
+
+## Inbox Routing based on phonebook  
+If no @username found on new incoming messages, then Kalkun will check origin phonenumber on all user phonebook. Please note that every user with the same sender number on phonebook will get the message.
+
+> **Note:** this feature is disabled by default, you have to enabled it on [[Configuration]]. 
