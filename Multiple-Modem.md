@@ -71,13 +71,34 @@ Note that the value must be in array form, just like example above.
 **Round Robin**    
 You want to all modem take equal portions and in circular order.
 <pre>
-$config['multiple_modem_state'] = TRUE;
 $config['multiple_modem_strategy'] = 'round_robin';
 $config['multiple_modem'] = array('sierra', 'fasttrack');
 </pre>
 
+**User**    
+Only specific user (defined by user id) can use specific modem.
+<pre>
+$config['multiple_modem_strategy'] = 'user';
+$config['multiple_modem'][0]['id'] = 'sierra';
+$config['multiple_modem'][0]['value'] = array(1, 2);
+$config['multiple_modem'][1]['id'] = 'fasttrack';
+$config['multiple_modem'][1]['value'] = array(3, 4);
+</pre>
+
 Other strategy that not been implemented yet is `failover`.
 
+## Combine two strategy
+You can also use two strategy at the same time as long as it's valid. For example `scheduled_time:round_robin` (stategy name is divided by ':').  
+This combination allow you to select multiple modem for same time range, and those available/valid modem will be selected again with round robin strategy.
+
+Valid combination format: (First:Second)   
+Another combination example (valid):  
+ * `phone_number_prefix:round_robin`
+ * `scheduled_day:recent`
+
+Invalid/wrong combination:  
+ * `round_robin:phone_number_prefix`
+ * `round_robin:recent`
 
 ## Wait, what happen if no criteria matched on the strategy?
 Kalkun will have first modem listed as default value, in this case sierra.
