@@ -34,3 +34,4 @@ On this page, you will find any information related to Kalkun project.
 * [[Preface]] 
 * [[Database Schema]]
 * [[Howto write plugin]]
+* [[Translation]]
