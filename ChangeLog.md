@@ -1,3 +1,28 @@
+## 0.7 (released : 2012-12-31)
+* Filters incoming sms (Issue #51)
+* change default setting inbox owner id to only one user
+* Statistic improvement (Days/Weeks/Months) (Issue #32)
+* Send SMS to all contacts (Issue #96)
+* Character counter on unicode/special char (Issue #64), add jquery word counter credit
+* Prevent non-admin user from Delete Permanently (Issue #89)
+* fix return value on external script initialize plugin
+* disable login and adjustment for soap plugin (issue #77)
+* Added Slovak Translation
+* initial commit for soap plugin (issue #77)
+* Added Polish translation
+* Changes: use database transaction on delete message (Issue #73 #86)
+* Changes: Multiple modem strategy based on User (Issue #79)
+* Changes: Auto select group when add contact (Issue #68)
+* Changes: replace space and dash on phone number
+* Changes: fix inbox_routing_use_phonebook not work if not found in any phonebook (Issue #36)
+* Changes: fix UDH padding issue (Issue #82)
+* Changes: fix forgotten newline on character counter (Issue #64 #82)
+* Changes: added dutch translation
+* Changes: fix uid check on my_folder when conversation grouping FALSE (Issue #78)
+* Changes: fix phonebook search on compose regex issue (Issue #80)
+* Changes: fix uid check on search and conversation grouping FALSE (Issue #78)
+* Added Danish translation
+
 ## 0.6 (released : 2012-07-28)
 * Changes: max sms sent by minute (Issue #66)
 * Changes: send and repeat on compose
