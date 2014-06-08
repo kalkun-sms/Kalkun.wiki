@@ -15,6 +15,7 @@ On this page, you will find any information related to Kalkun project.
 * Have more than one user? Don't worry, we have [[Multi User]] feature.
 * Doesn't read all SMS one by one really sucks? We use [[Conversation]].
 * Have more than one phone/modem? [[Multiple Modem]] is right for you.
+* Gammu not an option? Use one of the [[Alternate Gateways]] (send-out only).
 * Send SMS repeatedly with [[SMS Bomber]].
 * Add [[SMS Advertise]] to your message.
 * Tired to type the same SMS again and again? [[SMS Template]] is the one you need.
