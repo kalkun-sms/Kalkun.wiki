@@ -23,7 +23,7 @@ Last, flush users privileges to activate your changes:
 `FLUSH PRIVILEGES;`
 
 ## Config database     
-Edit database.php located in system/application/config/, you should see this line:     
+Edit database.php located in kalkun/application/config/, you should see this line:     
 
 <pre>
 $db['default']['hostname'] = "localhost";
