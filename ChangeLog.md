@@ -1,3 +1,35 @@
+## devel (as of 2020-04-20)
+* Bugfix: plugins: fix bugs in whitelist_number plugin
+* Added: login process: Redirect to the requested URL once logged in 
+* Changes: **migrate plugins to php 7 & CodeIgniter 3**
+* Changes: plugins: Rest API "add return values to send_messages"
+* Changes: Update Readme and add PostgreSQL commands
+
+**DB change:**   
+* Changes: create pbk & pbk_group tables in Postgresql & Sqlite also
+* Changes: create ci_sessions tables in Postgresql also
+
+## master (as of 2020-01-06)
+
+* Changes: **upgrade to php 7 & CodeIgniter 3**
+* Bugfix: Remove backdoor / vulnerable PHP-file
+* Bugfix: [plugin/server_alert]: fix the db create script for pg
+* Added: Implement database functions for Alternate Gateways
+* Added: Direct gateway script for T-Mobile CZ
+* Changes: bring modifications from branch NEW-GATEWAY to branch MASTER
+* Added: Kalkun Whitelist plugin
+* Update Author information from soap plugin
+* Added Hungarian translation
+* Changes: Corrected "Forward" french translation.
+* Changes: spanish translation
+* Changes: slovak translation
+
+## 0.7.1 (released : 2013-02-01)
+* Added unicode config 
+* only admin can manage plugin
+* Plugin SMS Credit/ Billing System (Issue #56)
+* fix Plugin parent constructor issue (Issue #99 #103) 
+
 ## 0.7 (released : 2012-12-31)
 * Filters incoming sms (Issue #51)
 * change default setting inbox owner id to only one user
