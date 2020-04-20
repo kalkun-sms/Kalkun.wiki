@@ -42,7 +42,7 @@ This API can be used via simple HTTP GET method, for example:
 <pre>
 http://kalkun-url/index.php/plugin/rest_api/send_sms?phoneNumber=123456&message=testing
 </pre>
-
+If you want to set a SenderID, add this additional parameter to the URL : <code>&SenderID=</code>
 > Note: This is a plugin, you need to enable before use it.
 
 ## XMLRPC
