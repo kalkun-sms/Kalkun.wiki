@@ -86,6 +86,8 @@ And the body:
 > Sample JSONRPC client call using Firefox RESTClient: http://azhari.harahap.us/2012/07/sample-jsonrpc-client-call-using-firefox-restclient/
 
 ## SOAP
+Access the API (API Endpoint) at: http://kalkun-url/index.php/plugin/soap/api
+
 WSDL URL is located at http://kalkun-url/index.php/plugin/soap/api/wsdl
 
 Sample SOAP request:
