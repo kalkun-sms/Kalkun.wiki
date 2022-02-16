@@ -56,7 +56,7 @@ $this->xmlrpc->server($server_url, 80);
 $this->xmlrpc->method('send_sms');
 $this->xmlrpc->set_debug(TRUE);
 		
-$request = array('1234', 'Testing XMLRPC');
+$request = array('+1234', 'Testing XMLRPC');
 $this->xmlrpc->request($request);
 
 if (!$this->xmlrpc->send_request())
@@ -79,7 +79,7 @@ http://kalkun-url/index.php/plugin/jsonrpc/send_sms
 
 And the body:
 <pre>
-{"method":"sms.send_sms", "params":{"phoneNumber":"1234","message":"Testing JSONRPC"}}
+{"method":"sms.send_sms", "params":{"phoneNumber":"+1234","message":"Testing JSONRPC"}}
 </pre>
 
 > Note: This is a plugin, you need to enable before use it.
