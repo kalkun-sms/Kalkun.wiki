@@ -73,13 +73,11 @@ else
 
 ## JSONRPC
 > Note: This is a plugin, you need to enable before use it.
-> Sample JSONRPC client call using http://restclient.net/ http://azhari.harahap.us/2012/07/sample-jsonrpc-client-call-using-firefox-restclient/
+>
+> For testing you may use [RESTClient](http://restclient.net/) available as a browser extension.
 
 ### for kalkun v0.8  (JSONRPC 2.0)
 (since https://github.com/kalkun-sms/Kalkun/commit/cd206521d90e1eeb4fb6121570ddac6d586a9f76)
-
-Sample Json query:
-{"jsonrpc":"2.0","id":551,"method":"sms.send_sms","params":{"phoneNumber":"+1234","message":"Testing JSONRPC"}}
 
 #### RESTClient usage:
 - Method: `POST`
