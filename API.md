@@ -72,18 +72,50 @@ else
 > Note: This is a plugin, you need to enable before use it.
 
 ## JSONRPC
-Sample HTTP POST method call:
-<pre>
-http://kalkun-url/index.php/plugin/jsonrpc/send_sms
-</pre>
-
-And the body:
-<pre>
-{"method":"sms.send_sms", "params":{"phoneNumber":"+1234","message":"Testing JSONRPC"}}
-</pre>
-
 > Note: This is a plugin, you need to enable before use it.
-> Sample JSONRPC client call using Firefox RESTClient: http://azhari.harahap.us/2012/07/sample-jsonrpc-client-call-using-firefox-restclient/
+> Sample JSONRPC client call using http://restclient.net/ http://azhari.harahap.us/2012/07/sample-jsonrpc-client-call-using-firefox-restclient/
+
+### for kalkun v0.8  (JSONRPC 2.0)
+(since https://github.com/kalkun-sms/Kalkun/commit/cd206521d90e1eeb4fb6121570ddac6d586a9f76)
+
+Sample Json query:
+{"jsonrpc":"2.0","id":551,"method":"sms.send_sms","params":{"phoneNumber":"+1234","message":"Testing JSONRPC"}}
+
+#### RESTClient usage:
+- Method: `POST`
+- Custom Headers: `Content-Type: application/json`
+- URL: `http://kalkun-url/index.php/plugin/jsonrpc/send_sms`
+- Body: `{"jsonrpc":"2.0","id":551,"method":"sms.send_sms","params":{"phoneNumber":"+1234","message":"Testing JSONRPC"}}`
+
+#### Json query with curl example:
+
+Command:
+```
+curl -X POST -H 'Content-Type: application/json' -i 'http://localhost/kalkun/index.php/plugin/jsonrpc/send_sms' --data '{"jsonrpc":"2.0","id":551,"method":"sms.send_sms","params":{"phoneNumber":"+1234","message":"Testing JSONRPC"}}'
+```
+
+Output:
+```
+HTTP/1.1 200 OK
+Date: ******
+Server: Apache/2.4.51
+Set-Cookie: kalkun_ci_session=*****; expires=*****; Max-Age=1209600; path=/; HttpOnly
+Expires: ******
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Content-Length: 52
+Content-Type: application/json
+
+{"jsonrpc":"2.0","id":551,"result":"Message queued"}
+```
+
+
+### for kalkun v0.7 (JSONRPC 1.1)
+RESTClient usage:
+- Method: `POST`
+- URL: `http://kalkun-url/index.php/plugin/jsonrpc/send_sms`
+- Body: `{"method":"sms.send_sms", "params":{"phoneNumber":"+1234","message":"Testing JSONRPC"}}`
+
 
 ## SOAP
 Access the API (API Endpoint) at: http://kalkun-url/index.php/plugin/soap/api
