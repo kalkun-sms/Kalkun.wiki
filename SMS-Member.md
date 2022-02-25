@@ -10,8 +10,10 @@ Some client may want a privacy and get really disturbed when you send promo SMS 
 ## How it works?
 Basically someone simply send a specific SMS to register/unregister to Kalkun, and then Kalkun save/delete the sender phone number to the database. After that you can send SMS to all your Member.       
 
-Default register command is `REG`     
-Default unregister command is `UNREG`    
+Default register command is `REG`
+Default unregister command is `UNREG`
+
+So that SMS Member detects the message, the first word has to be the register command (capitalized or not) (by default REG or UNREG). Subsequent words are simply ignored by SMS Member.
 
 Off course you can replace it to whatever you want.
 
