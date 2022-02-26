@@ -1,26 +1,38 @@
-So, now is your chance to make Kalkun “speak” your own language, it’s really easy.
+Translating Kalkun to your own language is really easy.
 
-Get the latest source code for english translation here:
-http://github.com/back2arie/Kalkun/blob/master/application/language/english/kalkun_lang.php
+1. Download the translation file:
+    - If your language is already available in Kalkun, get the `kalkun_lang.php` source file for your language from [here](https://github.com/kalkun-sms/Kalkun/tree/devel/application/language)
+    - If your language is not yet in Kalkun, get the latest source code for English translation [here](
+https://raw.githubusercontent.com/kalkun-sms/Kalkun/devel/application/language/english/kalkun_lang.php)
 
+1. Open the file with a text editor and start translating each line. Translate only the part that is after the `=` sign. This is PHP syntax.
 
+1. Leave the [placeholders](#Placeholders) unchanged.
+
+## Example
 You should see PHP variables like this one:
 ```
-$lang['kalkun_title'] = "Kalkun: Web based SMS Management";
-$lang['kalkun_dashboard'] = "Dashboard";
-$lang['kalkun_folder'] = "Folders";
-$lang['kalkun_myfolder'] = "My Folders";
+$lang['Kalkun: Web based SMS Management'] = 'Kalkun: Web based SMS Management';
+$lang['Dashboard'] = 'Dashboard';
+$lang['Folders'] = 'Folders';
+$lang['My Folders'] = 'My Folders';
 ```
 
 Change the string based on your language, e.g. Bahasa should be like this:
 ```
-$lang['kalkun_title'] = "Kalkun: Manajemen SMS Berbasis Web";
-$lang['kalkun_dashboard'] = "Dasbor";
-$lang['kalkun_folder'] = "Berkas";
-$lang['kalkun_myfolder'] = "Berkas Pribadi";
+$lang['Kalkun: Web based SMS Management'] = 'Kalkun: Manajemen SMS Berbasis Web';
+$lang['Dashboard'] = 'Dasbor';
+$lang['Folders'] = 'Berkas';
+$lang['My Folders'] = 'Berkas Pribadi';
 ```
 
-And so on, make sure you replace all variables value to your language.
-Last, open up new Issue or simply send your modified file to me azhari[at]harahap.us.
+##  Placeholders
 
-That’s it! Happy translating! :D
+You may encounter placeholders like `{0}`, `{1}`, `%count%`... in the values. Please translate the text and keep these placeholders as is.
+
+Placeholders like `{0}` or `{1}`... are replaced by PHP compile time. They follow the syntax of PHP [MessageFormatter class](https://www.php.net/manual/fr/class.messageformatter.php).
+
+Placeholders like `%count%` are for labels that are used in JavaScript. They will be replaced in JavaScript code.
+
+## Submit your translation file:
+Open (preferably) a [Pull Request](https://github.com/kalkun-sms/Kalkun/pulls) or file an [Issue](https://github.com/kalkun-sms/Kalkun/issues) with your file attached.
