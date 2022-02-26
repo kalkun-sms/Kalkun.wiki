@@ -34,5 +34,6 @@ Placeholders like `{0}` or `{1}`... are replaced by PHP compile time. They follo
 
 Placeholders like `%count%` are for labels that are used in JavaScript. They will be replaced in JavaScript code.
 
-## Submit your translation file:
+## Submit your translation file
 Open (preferably) a [Pull Request](https://github.com/kalkun-sms/Kalkun/pulls) or file an [Issue](https://github.com/kalkun-sms/Kalkun/issues) with your file attached.
+For a new language, be sure to create it an directory following codeigniter language (AKA idiom) naming scheme. See [CI3 Language Class](https://codeigniter.com/userguide3/libraries/language.html) and [list of idioms](https://github.com/bcit-ci/codeigniter3-translations/tree/develop/language).
