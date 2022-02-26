@@ -5,7 +5,7 @@ Kalkun is open source web-based SMS (Short Message Service) manager. It uses gam
 On this page, you will find any information related to Kalkun project. 
 
 ### Getting Started     
-* [[Requirement]]s
+* [[Requirements]]
 * [[Installation]]
 * [[Configuration]]
 * [[Frequently Asked Questions]] (FAQ)
