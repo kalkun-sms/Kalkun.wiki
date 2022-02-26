@@ -1,13 +1,13 @@
 Translating Kalkun to your own language is really easy.
 
 1. Download the translation file:
-    - If your language is already available in Kalkun, get the `kalkun_lang.php` source file for your language from [here](https://github.com/kalkun-sms/Kalkun/tree/devel/application/language)
-    - If your language is not yet in Kalkun, get the latest source code for English translation [here](
-https://raw.githubusercontent.com/kalkun-sms/Kalkun/devel/application/language/english/kalkun_lang.php)
+    - If your language is already available in Kalkun, [get the `kalkun_lang.php` source file for your language by entering the directory for you language](https://github.com/kalkun-sms/Kalkun/tree/devel/application/language).
+    - If your language is not yet in Kalkun, get the [latest source code for English translation](
+https://raw.githubusercontent.com/kalkun-sms/Kalkun/devel/application/language/english/kalkun_lang.php).
 
 1. Open the file with a text editor and start translating each line. Translate only the part that is after the `=` sign. This is PHP syntax.
 
-1. Leave the [placeholders](#Placeholders) unchanged.
+1. Be sure to leave the [placeholders](#Placeholders) unchanged. You can put them wherever you want in the translation label, but leave them as it.
 
 ## Example
 You should see PHP variables like this one:
@@ -36,4 +36,5 @@ Placeholders like `%count%` are for labels that are used in JavaScript. They wil
 
 ## Submit your translation file
 Open (preferably) a [Pull Request](https://github.com/kalkun-sms/Kalkun/pulls) or file an [Issue](https://github.com/kalkun-sms/Kalkun/issues) with your file attached.
+
 For a new language, be sure to create it an directory following codeigniter language (AKA idiom) naming scheme. See [CI3 Language Class](https://codeigniter.com/userguide3/libraries/language.html) and [list of idioms](https://github.com/bcit-ci/codeigniter3-translations/tree/develop/language).
