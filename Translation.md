@@ -37,4 +37,6 @@ Placeholders like `%count%` are for labels that are used in JavaScript. They wil
 ## Submit your translation file
 Open (preferably) a [Pull Request](https://github.com/kalkun-sms/Kalkun/pulls) or file an [Issue](https://github.com/kalkun-sms/Kalkun/issues) with your file attached.
 
-For a new language, be sure to create it an directory following codeigniter language (AKA idiom) naming scheme. See [CI3 Language Class](https://codeigniter.com/userguide3/libraries/language.html) and [list of idioms](https://github.com/bcit-ci/codeigniter3-translations/tree/develop/language).
+For a new language:
+- be sure to create it an directory following codeigniter language (AKA idiom) naming scheme. See [CI3 Language Class](https://codeigniter.com/userguide3/libraries/language.html) and [list of idioms](https://github.com/bcit-ci/codeigniter3-translations/tree/develop/language).
+- please also add a copy for your language of the other used translation file. Typically `date_lang.php` & `pagination_lang.php`... See full list of these files in a any other language directory of kalkun. These translated files should be grabbed from [codeigniter3-translations repo](https://github.com/bcit-ci/codeigniter3-translations/tree/develop/language).
