@@ -30,6 +30,7 @@ You also need these modules enabled:
 - APC or APCu - APC User Cache
 - JSON - Notation Objet JavaScript
 - cURL (for some features) - Client URL Library
+- OPTIONAL: ldap (only if you want to use the phonebook LDAP extension)
 
 > Kalkun will check all PHP requirements (except php-cli) when you go through the installation screens.
 
