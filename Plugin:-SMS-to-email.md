@@ -1,7 +1,7 @@
-If you activate this plugin, Kalkun will automatically forward every incoming SMS to your email (based on user preferences).
+If you activate this plugin, Kalkun will automatically forward every incoming SMS to the email you set in the SMS to Email plugin web page.
 
 Available configuration:
-<pre>
+```php
 /*
 |--------------------------------------------------------------------------
 | CONFIGURATION
@@ -18,17 +18,13 @@ Available configuration:
 | mail_subject - The mail subject
 |
 */
-function sms_to_email_initialize()
-{
-	$config['protocol'] = 'mail';
-	$config['smtp_host'] = "localhost";
-	$config['smtp_port'] = "25";
-	$config['smtp_user'] = "username";
-	$config['smtp_pass'] = "password";
-	$config['charset'] = 'utf-8';
-	$config['wordwrap'] = TRUE;
-	$config['mail_from'] = 'postmaster@domain.com';
-	$config['mail_subject'] = 'Kalkun New SMS';
-	return $config;
-}
-</pre>
+$config['protocol'] = 'mail';
+$config['smtp_host'] = 'localhost';
+$config['smtp_port'] = '25';
+$config['smtp_user'] = 'username';
+$config['smtp_pass'] = 'password';
+$config['charset'] = 'utf-8';
+$config['wordwrap'] = TRUE;
+$config['mail_from'] = 'postmaster@domain.com';
+$config['mail_subject'] = 'Kalkun New SMS';
+```

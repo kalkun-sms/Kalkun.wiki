@@ -1,16 +1,43 @@
-## devel (as of 2020-04-20)
+## 0.8 (released: YYYY-MM-DD)
+
+* Improve **error management** & notifications (#370)
+* messages & conversation: fix pagination (#343)
+* kbd shortcut fixes (#321)
+* reformat with **libphonenumber** before storing number and for output (#292)
+* jquery phone validation through php's libphonenumber (#313)
+* Autodetect if message has to be unicode encoded (#305)
+* load some external libraries with composer (php ixr,
+* replace ci_jsonrpc by datto/json-rpc-http
+* replace CSVReader by league/csv
+* restore GPL license which was modified by error
+* fix notification sound
+* Use league/csv as library to read CSV
+* upgrade to jquery 3.6 & jquery ui 1.13
+* migrate to CI3's Encryption Library (#10)
+* Remove Spam reporting to cloud
+* **i18n**: under the hood changes, changes to the way data is stored in the language files, add multilanguage support to login & install screens, many fixes.
+* Upgrade b8 spam filter to v0.7
+* Install: allow reaching the requirements check page in case of missing extensions
+* Fix code style & add check to run
+* improve add_contact form & label (group selection part)
+* phonebookModel: 'like' in queries is now case insensitive
+* external script plugin: add 'preg_match' comparison operator
+* plugins: **move config to self config folder**
+* add automated tests
+* Build dist package with github actions job.
+* Add **STOP manager** plugin
+* Add possibility to POST to "compose_process" directly
+* Full UTF8 support with MySQL
+* Update install procedure to support upgrades from older versions of Kalkun
+* replace open-flash-chart by Chart.js API
 * Bugfix: plugins: fix bugs in whitelist_number plugin
 * Added: login process: Redirect to the requested URL once logged in 
 * Changes: **migrate plugins to php 7 & CodeIgniter 3**
 * Changes: plugins: Rest API "add return values to send_messages"
 * Changes: Update Readme and add PostgreSQL commands
-
-**DB change:**   
-* Changes: create pbk & pbk_group tables in Postgresql & Sqlite also
-* Changes: create ci_sessions tables in Postgresql also
-
-## master (as of 2020-01-06)
-
+* **A lot of bug fixes**
+* DB change: create pbk & pbk_group tables in Postgresql & Sqlite also
+* DB change: create ci_sessions tables in Postgresql also
 * Changes: **upgrade to php 7 & CodeIgniter 3**
 * Bugfix: Remove backdoor / vulnerable PHP-file
 * Bugfix: [plugin/server_alert]: fix the db create script for pg

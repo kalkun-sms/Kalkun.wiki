@@ -1,4 +1,4 @@
-You can send SMS via T-Mobile CZ web portal with this Alternate Gateway. No support for receiving SMS. Customer registration in T-Zones needed. Please accept and follow their terms and conditions. Sending SMS to other mobile providers will cost you money!
+You can send SMS via T-Mobile CZ web portal with this Alternate gateway. No support for receiving SMS. Customer registration in T-Zones needed. Please accept and follow their terms and conditions. Sending SMS to other mobile providers will cost you money!
 
 ### Configuration
 Configure your `application/config/kalkun_settings.php`:
@@ -8,7 +8,7 @@ Configure your `application/config/kalkun_settings.php`:
 | Gateway Engine (Default to Gammu)
 |--------------------------------------------------------------------------
 |
-| Valid engine are: 
+| Valid engine are:
 | gammu <http://wammu.eu>
 | kannel <http://kannel.org> - Experimental
 | clickatell <http://clickatell.com> - Experimental
@@ -25,10 +25,10 @@ $config['gateway']['engine'] = 'tmobilecz';
 // subkey "hist" - boolean - save copies of SMS in T-Mobile CZ portal
 // subkey "eml" - string - T-Mobile CZ will send copy of SMS to specified e-mail. Leave empty to switch off.
 $config['gateway']['tmobileczauth'] = array(
-                  1=>array('user'=>'admins login',   'pass'=>'his_password',  'hist'=>true, 'eml'=>''),
-                  2=>array('user'=>'2nd users login','pass'=>'her_password',  'hist'=>true, 'eml'=>''),
-          'default'=>array('user'=>'all others',     'pass'=>'their_password','hist'=>true, 'eml'=>'')
-); 
+	1 => array('user' => 'admins login',   'pass' => 'his_password',  'hist' => TRUE, 'eml' => ''),
+	2 => array('user' => '2nd users login', 'pass' => 'her_password',  'hist' => TRUE, 'eml' => ''),
+	'default' => array('user' => 'all others',     'pass' => 'their_password', 'hist' => TRUE, 'eml' => '')
+);
 ```
 #### Configuration of credentials
 To really send SMS you need to specify credentials for the portal. Above mentioned example shows credentials for Kalkun user ID=1 (admin), ID=2 (some user). Credentials on the last line would apply to all other Kalkun users.
@@ -37,14 +37,14 @@ You can configure single credentials for all Kalkun users:
 ```php
 $config['gateway']['tmobileczauth'] = array(
           'default'=>array('user'=>'login','pass'=>'password','hist'=>true, 'eml'=>'')
-); 
+);
 ```
 Or you can configure credentials for each Kalkun user individually:
 ```php
 $config['gateway']['tmobileczauth'] = array(
                   1=>array('user'=>'admins login',   'pass'=>'his_password',  'hist'=>true, 'eml'=>''),
                   2=>array('user'=>'2nd users login','pass'=>'her_password',  'hist'=>true, 'eml'=>'')
-); 
+);
 ```
 The top-most configuration shows a mix - some users have their own credentials, the rest uses defaults.
 
@@ -66,6 +66,6 @@ The top-most configuration shows a mix - some users have their own credentials, 
 ### Security consideration
 The credentials to access T-Mobile CZ portal must be kept secret! Never post your kalkun_settings.php file to any forum with the real passwords! Change your password after any security incident (such as leaked password to FTP account used for Kalkun hosting or after webserver compromise).
 
-Additionally care must be taken to limit access to cookie files. These files are stored in directory system/cache/ with a predictable name. A clever guy could read the cookies via HTTP access and then use your account to send SMS. To prevent this, there is a .htaccess file in directory "system". This should block direct HTTP access to all files under the system directory (recommended for all CodeIgniter applications). 
+Additionally care must be taken to limit access to cookie files. These files are stored in directory system/cache/ with a predictable name. A clever guy could read the cookies via HTTP access and then use your account to send SMS. To prevent this, there is a .htaccess file in directory "system". This should block direct HTTP access to all files under the system directory (recommended for all CodeIgniter applications).
 
 **Please double-check it really works on your site!**

@@ -1,8 +1,10 @@
 ### Kalkun security
-In it's default installation Kalkun puts all files in DocumentRoot of the webserver (let's say it is `/var/www/kalkun/`). The only files that need to be directly accessed from HTTP are `index.php` and files in `media/` subdirectory. All other files are PHP source files, configuration files, log files, cache files etc. These should never be displayed to a remote user as they may contain sensitive information. Kalkun source files are protected from direct display by this code at the beginning of every sensitive file:
+In it's default installation Kalkun puts all files in DocumentRoot of the webserver (let's say it is `/var/www/kalkun/`). The only files that need to be directly accessed from HTTP are `index.php` and files in `media/` subdirectory (and the `install` file to enter setup wizard). All other files are PHP source files, configuration files, log files, cache files etc. These should never be displayed to a remote user as they may contain sensitive information. Kalkun source files are protected from direct display by this code at the beginning of every sensitive file:
+
 ```php
-<?php  if ( ! defined('BASEPATH')) exit('No direct script access allowed');
+if ( ! defined('BASEPATH')) exit('No direct script access allowed');
 ```
+
 The `BASEPATH` constant is defined in `index.php`. That causes PHP to exit on first line of every PHP script that is called directly by a remote user.
 
 ### Possible problems
@@ -14,15 +16,16 @@ You can make your Kalkun installation even more secure. Create a dedicated subdi
 cd /var/www/kalkun/
 mkdir www
 mv index.php media www
+mv install www
 ```
 
-Now edit that `index.php` and change:
+Now edit that `index.php` and update:
 ```php
-$system_folder = "system";
+$system_path = 'vendor/codeigniter/framework/system'
 ```
 to read:
 ```php
-$system_folder = "../system";
+$system_path = "../vendor/codeigniter/framework/system";
 ```
 
 Finally edit your Apache config for Kalkun virtual host and change:

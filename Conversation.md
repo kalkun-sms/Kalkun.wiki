@@ -1,4 +1,5 @@
-Kalkun display your SMS by conversation or threaded, not single message (it will be hard to read message one by one, trust me). 
+Kalkun displays your SMS by conversation or threaded, not by single message (it would be hard to read messages one by one).
 
-Conversation is built with phone number.     
-With conversation, you can track SMS history from certain phone number. 
+Conversation is grouped by phone number.
+
+With "conversation", you can track SMS history from certain phone number.

@@ -15,22 +15,24 @@ Because Kalkun is web based, you need a HTTP server to run it. Any web server wi
 Known working web servers: Apache httpd, Lighttpd, NGINX, and IIS. 
 
 ## PHP >= 5.6
-Kalkun is built with PHP, so you need to install both:
+Kalkun is built with [PHP](https://www.php.net), so you need to install both:
 - php for your HTTP server, 
 - php-cli (command line interface) for the "daemon" to work.
 
-You also need these modules enabled:
-- MySQLi, PostgreSQL or SQLite3 - Database extension
-- Session - Session Handling
-- Intl - Internationalization
-- HASH - HASH Message Digest Framework
-- JSON - JavaScript Object Notation
-- MBString - Multibyte String
-- Ctype - Character type checking
-- APC or APCu - APC User Cache
-- JSON - Notation Objet JavaScript
-- cURL (for some features) - Client URL Library
-- OPTIONAL: ldap (only if you want to use the phonebook LDAP extension)
+You also need these PHP extenions enabled:
+(only those that are used only by plugins are optional if you don't install the plugin)
+
+| PHP Extension                   | CI3                             | Kalkun 'Core'                   | Kalkun Plugins                  |
+| ------------------------------- | ------------------------------- | ------------------------------- | ------------------------------- |
+| ctype - Character type checking | X                               |                                 |                                 |
+| curl - Client URL Library       |                                 | X                               | X                               |
+| hash - HASH Message Digest Framework | X                          |                                 | sms\_to\_twitter, sms\_to\_xmpp |
+| intl - Internationalization     |                                 | X                               | X                               |
+| json - JavaScript Object Notation |                               | X                               | X                               |
+| ldap                            |                                 |                                 | phonebook\_ldap                 |
+| mbstring - Multibyte String     | (X)                             | X                               |                                 |
+| session - Session Handling      | X                               | X                               |                                 |
+| mysqli or pgsql or sqlite3 - Databse extension | X                | X                               | X                               |
 
 > Kalkun will check all PHP requirements (except php-cli) when you go through the installation screens.
 
@@ -43,6 +45,9 @@ Currently supported DB Engines:
   
 > **HINTS:** If you have a clean installation, you can skip 3 step above by installing packaging tools like XAMPP, PHPTriad, etc.
 
+## Composer
+[Composer](https://getcomposer.org/) (Dependency Manager for PHP). This will allow to get the third party PHP libraries Kalkun depends on.
+
 ## Gammu-smsd
 [Gammu-smsd](https://wammu.eu/smsd/) is the SMS engine that retrieves/delivers your messages.
 
@@ -50,9 +55,3 @@ Kalkun uses the database that is set up by gammu-smsd. Additionnaly it updates t
 
 ## Modern web browser
 On the client side, you need a modern web browser that support javascript/AJAX and with cookies enabled.
-
-Known working web browsers:
-* Firefox 3 or higher
-* Safari 4 or higher
-* Chrome 10 or higher
-* Opera 9 or higher
