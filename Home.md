@@ -19,6 +19,7 @@ Once Gammu is set-up on your system you can [install Kalkun](#Setup) beside it.
 
 ## Setup
 * [[Requirements]]
+* [[Setup Gammu SMSD DB]]
 * [[Installation]]
 * [[Configuration]]
 * [[Increase setup security|Making-Kalkun-more-secure]]
@@ -41,7 +42,7 @@ Once Gammu is set-up on your system you can [install Kalkun](#Setup) beside it.
 * [[Keyboard shortcuts]]
 * [[API access|API]]
 * Localization
-* [[System wide parameters|Configuration]]
+* [[Kalkun core parameters|Configuration]]
     - Conversation grouping
     - Disable all outgoing SMS
     - [[Alternate gateways]] (send-out only) if you don't want to use Gammu backend

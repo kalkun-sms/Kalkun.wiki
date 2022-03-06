@@ -1,6 +1,7 @@
 - **[[Home]]**
 - **Setup**
     * [[Requirements]]
+    * [[Setup Gammu SMSD DB]]
     * [[Installation]]
     * [[Configuration]]
     * [[Increase setup security|Making-Kalkun-more-secure]]
