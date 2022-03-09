@@ -51,7 +51,7 @@ Once Gammu is set-up on your system you can [install Kalkun](#Setup) beside it.
 
 ## Plugins
 * [[Blacklist number|Plugin:-Blacklist-number]]: block messages from unwanted numbers
-* [[External script|Plugin:-External-script]]run a personal script on incoming SMS
+* [[External script|Plugin:-External-script]]: run a personal script on incoming SMS
 * [[JSONRPC Api|Plugin:-JSONRPC]]
 * [[Phonebook LDAP|Plugin:-Phonebook-LDAP]]
 * [[Phonebook lookup|Plugin:-Phonebook-lookup]]

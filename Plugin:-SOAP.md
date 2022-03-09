@@ -1,4 +1,4 @@
-## SOAP
+> Note: This is a plugin, you need to install it before use.
 
 Access the API (API Endpoint) at: http://kalkun-url/index.php/plugin/soap/api
 
@@ -32,3 +32,8 @@ xmlns:ns9011="urn:Api">
 </SOAP-ENV:Body>
 </SOAP-ENV:Envelope>
 ```
+
+## How to enable/disable it?
+This is a plugin:
+- To enable, install the plugin in Kalkun
+- To disable, uninstall the plugin in Kalkun

@@ -1,3 +1,5 @@
+> Note: This is a plugin, you need to install it before use.
+
 This API can be used via simple HTTP GET method, for example:
 ```
 http://kalkun-url/index.php/plugin/rest_api/send_sms?phoneNumber=+123456&message=testing

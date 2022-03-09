@@ -105,3 +105,8 @@ If you need to access the kalkun core resources (which you usually do with `$thi
 $CI =& get_instance();
 $CI->load->model('Message_model');
 ```
+
+### Helper functions
+If you want to load the configuration of the plugin, or the language files to have the translated labels, there are 2 helper functions in class `Plugin_helper`:
+- `Plugin_helper::get_plugin_config('plugin_name');`
+- `Plugin_helper::load_lang('plugin_name');`

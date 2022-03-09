@@ -1,5 +1,8 @@
 ## Version 0.8
 
+### Upgrade to CodeIgniter 3
+* Kalkun upgraded from CodeIgniter 1 to CodeIgniter 3.1.13
+
 ### Library updates
 * You need PHP [Composer](https://getcomposer.org/) tool. Many libraries that used to be copied in the source code of Kalkun have been removed from the code base. They are now fetched using PHP `composer`.
 
@@ -8,9 +11,9 @@
 * Before entering the database, the phone number is checked for validity. Then reformatted to international format for storage in the database.
 * Whenever you edit an existing user or contact that was added before the use of libphonenumber, the number will pass through this library, will be checked for validation. If you save it, it will be updated to international format in the database.
 * If you use an API (JSONRPC, REST...) phonenumber is checked too. Be sure you enter a valid phone number in international format when using an API. Otherwise your request might be rejected for "invalid phone number".
-* Besides, you can check a number for validity by calling:
+* Besides, you can check a number for validity by calling (PR #396):
     ```
-    http://localhost/kalkun/index.php/kalkun/phone_number_validation/PHONENUMBER/REGION
+    http://localhost/kalkun/index.php/kalkun/phone_number_validation?phone=PHONENUMBER&region=REGION
     ```
     or by doing a POST request to
     ```
@@ -57,6 +60,33 @@ $config['encryption_key'] = hex2bin('32_CHAR_LONG_ENC_KEY');
 * During migration to CodeIgniter 3 we switched from the older CI3 `Encrypt` Library to the CI3 `Encryption` Library for security reasons. This required to update the default encryption key. The password you may have stored with the older version can't be recovered with the new encryption key.
 * If you were using these plugins: `sms to wordpress` or `sms to xmpp` you need to update their credentials.
 
+### Enable CSRF Protection
+* CSRF Protection as provided by CodeIgniter 3 is now enabled by default in Kalkun.
+* By doing this change, some HTTP requests were changed from POST to GET. (PR #397)
+* You can disable it in the `application/config/config.php` file.
+
+### XSS (cross site scripting) mitigation strategy
+* The CodeIgniter methods that were used in Kalkun have been deprecated in CI3.
+Kalkun now does XSS filtering on output and not on input as suggested.
+
+### Cookie SameSite policy
+* It is set to 'Strict' (PR #402)
+
+### Redirection to the requested page
+* If when requesting a URL of Kalkun you are no more logged in, you get redirected to the login screen. Once logged it, you will be directed to the page you originally requested with the Query (?key=value...) attached to that URL. Any data POSTed will be kept until the first page reached after successful login.
+
+### Ability to open the compose window by URL
+* It is now possible (PR #395) to arrive directly to the compose window and to have the form prefilled with phone number and message. To do so:
+```
+http://localhost/kalkun/index.php/?action=compose&type=prefill&msg=my_msg&phone=123123
+```
+For an clean compose window:
+```
+http://localhost/kalkun/index.php/?action=compose&type=normal
+```
+
+* This can also be done with a POST request
+
 ### Plugins configuration
 * The configuration of the plugins which used to be part of the `plugins/plugin_name/plugin_name.php` file have been extracted and moved to the `plugins/plugin_name/config/plugin_name.php` file.
 * Be sure to make a backup of your configuration and restore the values back to the new file.
@@ -87,3 +117,6 @@ $config['encryption_key'] = hex2bin('32_CHAR_LONG_ENC_KEY');
 ### Browser support
 * With upgrade of jQuery to v3.6.0, you need a modern browser. See [jQuery Browser Support](https://jquery.com/browser-support/)
 * The older Statistics display tool (open-flash-chart based on adobe flash player) is replaced by a [Chart.js](https://www.chartjs.org)
+
+### Dropped cubrid DB support
+There is no SQL script to create db for cubrid in gammu. See: https://github.com/gammu/gammu/tree/master/docs/sql. So we drop support. This hasn't been updated for years anyway.

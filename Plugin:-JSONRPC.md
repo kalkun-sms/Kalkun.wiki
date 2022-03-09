@@ -1,4 +1,4 @@
-> Note: This is a plugin, you need to enable before use it.
+> Note: This is a plugin, you need to install it before use.
 
 > For testing you may use [RESTClient](http://restclient.net/) available as a browser extension.
 
@@ -42,3 +42,8 @@ Content-Type: application/json
 - Method: `POST`
 - URL: `http://kalkun-url/index.php/plugin/jsonrpc/send_sms`
 - Body: `{"method":"sms.send_sms", "params":{"phoneNumber":"+1234","message":"Testing JSONRPC"}}`
+
+## How to enable/disable it?
+This is a plugin:
+- To enable, install the plugin in Kalkun
+- To disable, uninstall the plugin in Kalkun

@@ -32,7 +32,7 @@ You also need these PHP extenions enabled:
 | ldap                            |                                 |                                 | phonebook\_ldap                 |
 | mbstring - Multibyte String     | (X)                             | X                               |                                 |
 | session - Session Handling      | X                               | X                               |                                 |
-| mysqli or pgsql or sqlite3 - Databse extension | X                | X                               | X                               |
+| mysqli or pgsql or sqlite3 - Database extension | X               | X                               | X                               |
 
 > Kalkun will check all PHP requirements (except php-cli) when you go through the installation screens.
 
