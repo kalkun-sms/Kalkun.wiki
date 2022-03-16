@@ -28,6 +28,15 @@ to read:
 $system_path = "../vendor/codeigniter/framework/system";
 ```
 
+Then edit `application/config/config.php` and update:
+```php
+$config['composer_autoload'] = 'vendor/autoload.php';
+```
+to read:
+```php
+$config['composer_autoload'] = '../vendor/autoload.php';
+```
+
 Finally edit your Apache config for Kalkun virtual host and change:
 ```
 DocumentRoot /var/www/kalkun/
@@ -43,3 +52,7 @@ Finish by reloading Apache:
 ```
 
 Now your Kalkun installation is more secure as there is absolutely NO way for a remote user to directly access Kalkun or CodeIgniter system files, cache files, configs etc.
+
+### Disable error display
+You may also disable error display. Especially when in production. This can be done through the CI_ENV environment variable.
+Set it to `production`. See the `.htaccess` file. More details in the [CodeIgniter documentation](https://codeigniter.com/userguide3/general/environments.html).

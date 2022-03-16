@@ -1,6 +1,6 @@
 If you regularly send SMS to people like advertisements, or anything on subscription, they may want to stop receiving these messages and reply with a STOP SMS.
 
-In European coutries it is actually mandatory to take STOP responses into account.
+In European countries it is actually mandatory to take STOP responses into account.
 
 This plugin allows recipients to opt-out or opt-in for any type of message. But it also permits to refine the type of communication the user can opt-in or opt-out. Thus giving the possibility to still allow some types of messages.
 

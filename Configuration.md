@@ -8,3 +8,6 @@ By default, you don't have to config/change anything on this file, you only conf
 - Enable/disabled [[SMS bomber]]
 - Set the user that will receive the incoming messages if no user matches the SMS content. See [[Multi user]].
 - Configure [[Multi modem]]
+
+If you want to send WAP links:
+- Set the path to gammu and to the gammu configuration file

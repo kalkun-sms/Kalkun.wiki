@@ -43,10 +43,10 @@ Currently supported DB Engines:
 * SQLite3
 * PostgreSQL version 8.x or higher
   
-> **HINTS:** If you have a clean installation, you can skip 3 step above by installing packaging tools like XAMPP, PHPTriad, etc.
+> **HINTS:** If you don't have any of these (web server, PHP & database), you can install a bundle like [XAMPP](https://www.apachefriends.org/) instead.
 
 ## Composer
-[Composer](https://getcomposer.org/) (Dependency Manager for PHP). This will allow to get the third party PHP libraries Kalkun depends on.
+[Composer](https://getcomposer.org/) (Dependency Manager for PHP). This will allow to get the third-party PHP libraries Kalkun depends on.
 
 ## Gammu-smsd
 [Gammu-smsd](https://wammu.eu/smsd/) is the SMS engine that retrieves/delivers your messages.
@@ -54,4 +54,4 @@ Currently supported DB Engines:
 Kalkun uses the database that is set up by gammu-smsd. Additionnaly it updates the database schema to build a complete SMS management system.
 
 ## Modern web browser
-On the client side, you need a modern web browser that support javascript/AJAX and with cookies enabled.
+On the client side, you need a modern web browser that supports javascript/AJAX and with cookies enabled.

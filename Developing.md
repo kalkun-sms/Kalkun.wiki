@@ -1,6 +1,7 @@
 Kalkun is written in PHP, uses the CodeIgniter Framework and follow the MVC (Model-View-Controller) pattern. It makes use of jQuery.
 
 **Reading suggestions**
+* If you are testing or developing Kalkun, set the [environment](#Set-the-CodeIgnitter-Environment) correctly
 * [CodeIgniter 3 User Guide](https://codeigniter.com/userguide3/).
 * [Conform to the i18n guidelines](#I18n-guidelines): Kalkun uses its own translation method which overrides the one provided by CodeIgniter. Be sure to follow them when using labels.
 * [[Translate in your language|Translation]].
@@ -19,12 +20,19 @@ General architecture is as follows:
 ╚════════╝   ╚═══════════╝   ╚════════════╝   ╚═════════════╝
 ```
 
+# Set the CodeIgnitter Environment
+To see the errors (PHP, CodeIgniter, Database...) you will have to enable it. This can be done with the CI_ENV environment variable of your web server configuration. By default we left it to `development`. In that case there errors are reported. They are *not* reported if this value is set to `testing` or `development`. Double check the value that is set for you.
+
+For example, if your web server is Apache, set the CI_ENV variable in the `.htaccess` file.
+
+More details in the [CodeIgniter documentation](https://codeigniter.com/userguide3/general/environments.html).
+
 # I18n guidelines
 Kalkun uses the [MessageFormatter class](https://www.php.net/manual/fr/class.messageformatter.php) for format messages that are displayed to the user. This is handy when it comes about translating parametrized strings. That's why Kalkun doesn't use the `lang()` function of CodeIgniter directly but wraps it into a call to `tr()`
 
-When you want to output a label in the PHP source code, please enclose it in a call to the `tr(...)`. This function is defined in the `i18n_helper.php` which is usually already loaded.
+When you want to output a label in the PHP source code, please enclose it in a call to the `tr(...)`. This function is defined in the `i18n_helper.php` which is usually already loaded. It applies htmlentities() to the labels. In some rare cases you may prefer to no have the label escaped by htmlentities. You can then use `tr_raw()` instead.
 
-Note that if this PHP call is made for output in a javascript file quoting is handled differently. In that case, call `tr_js()` instead of `tr()`. This will escape the characters usually escaped in JSON + the HTML entities. It returns a JSON encoded string. So **it is already quoted**. As a consequence, you should not quote it again. See example below.
+Note that if this PHP call is made for output in a javascript file or in the javascript part of a HTML document, quoting is handled differently. In that case, call `tr_js()` instead of `tr()`. This will escape the characters usually escaped in JSON + the HTML entities. It returns a JSON encoded string. So **it is already quoted**. As a consequence, you should not quote it again. See example below.
 
 **Example**
 - To load the i18n helper (usually you don't need to do it as it is already loaded in most cases)
@@ -48,7 +56,7 @@ $lang['Folders'] = 'Mappen';
 tr_addcslashes('"', 'Folders');
 ```
 
-**Profile of the `tr()` & `tr_js()` functions**
+**Profile of the `tr()`, `tr_raw()` & `tr_js()` functions**
 - 1st parameter: Label as it will be displayed in english
 - 2nd parameter (optional): a context that permits to differenciate between same labels in english but with a different meaning or usage. So they might be translated differently in other languages. This is never rendered on screen. It is just used for translation identification purposes.
 - as many additional parameters as needed. They are used as values for the placeholders used in the original label.

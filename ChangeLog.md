@@ -1,5 +1,51 @@
 ## 0.8 (released: YYYY-MM-DD)
 
+As of 2022-03-16
+
+* update composer.json (license, & min PHP) (#448)
+* Add option to set CI_ENV (#446)
+* Installer improvements (#439)
+* add demo-mode option (#443)
+* fix forget_password when phone nb was not entered (#445)
+* update project homepage to https://kalkun.sourceforge.io/ (#444)
+* MySQL: set correct varchar size now that we are utf8mb4 (#442)
+* i18n: add tr_raw() and use htmlentities in tr() by default (#438)
+* i18n: remove HTML code from translation files (#437)
+* check phone number validity after submission (#436)
+* fix order of country codes (#435)
+* stop_manager: move code to Classes, fix some bugs, add plugin autoloader
+* set intl phone number format when processing composed message (#433)
+* i18n: update labels & translations for server_alert plugin (#417)
+* add CI3's application/{logs,cache} directory (#426)
+* fix refresh of folder/conversation view (#431)
+* get modem status: transform to JSON, manage errors, add signal & batt…
+* allow JS UI action 'compose + type:normal' (#429)
+* error dialog: move retry notif to the top (#427)
+* add countdown functionality to error_container (#423)
+* Allow to trigger UI action through POST (#414)
+* plugin: whitelist_number: Check pattern validity before storing (#424)
+* load js files asynchronously (#375)
+* Store POST data in session flashdata for reuse after login (#415)
+* login screen & related: adapt for display on mobile device (#413)
+* CSS: make top bar more dynamic, replace \<center\> (#416)
+* sms_to_twitter: use credentials of config file (#419)
+* curl script: update to support csrf mitigation (#421)
+* set **cookie SameSite attribute to Strict** (#402)
+* Replace href="#" by href="javascript:void(0);" (#411)
+* replace call to tr_addcslashes by tr_js
+* add function tr_js() to correctly escape for js & json_protect()
+* set correct content-type when we output JSON (#407)
+* replace return messages by json_encoded array (#408)
+* fix advanced search form (status field) (#409)
+* update requirement check & session_save_path (#401)
+* Simplify & secure redirection to requested page after login
+* **Enable CSRF Protection** (#397)
+* Allow opening dialog by action in URL query string
+* Change **XSS strategy** (#380)
+* update readme. Move part of it to wiki (#391)
+* Add workflow to build debian packages
+* add job & script to check translations (#365)
+* move files to docs & utils subdir (#386)
 * Improve **error management** & notifications (#370)
 * messages & conversation: fix pagination (#343)
 * kbd shortcut fixes (#321)

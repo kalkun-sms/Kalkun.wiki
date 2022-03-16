@@ -14,6 +14,22 @@ For this we use Composer which must be installed on your system. From the root d
 composer install
 ```
 
+In case you plan to deploy Kalkun on a server that has a different version of PHP than the one on your system, you can target a specific version of PHP by adding this into composer.json. For example for PHP 7.1.24:
+```json
+...
+    "config": {
+        "platform": {
+            "php": "7.1.24",
+            "ext-mbstring": "7.1.24"
+        }
+    },
+...
+```
+Then run:
+```sh
+composer update --no-dev
+```
+
 ## Configure Daemon & outbox_queue scripts
 The "daemon" task is to manage inbox and autoreply. It is called by php-cli whenever new messages arrive.
 
@@ -91,13 +107,16 @@ $db['kalkun_mysql'] = array(
 ## Launch the installer
 If you are upgrading:
 - proceed with a backup of your database.
-- be sure that you have a file called `install` next to the install.php file. Its presence will permit to enter the installer.
+- be sure that you have a file called `install` next to the index.php file. Its presence will permit to enter the installer The content of `install` file is not important).
 
 Now, you can launch the installer by opening your browser and going to http://localhost/kalkun. You will be redirected to http://localhost/kalkun/index.php/install (if not, place a file named `install` next to `index.php`) and you will see the installation wizard there. The wizard will guide you to complete the installation, it should be easy.
 
 This is the recommended way as it will automatically set-up and update the database whether this is a fresh install or an upgrade from a previous version of Kalkun.
 
-> ℹ️ Note: You may proceed with a manual DB install by injecting the SQL script `application/sql/DBENGINE/kalkun.sql` into your DB, but **only in the case of a fresh kalkun install**. Don't do this if you upgrade, you will mess things up in your database.
+> ℹ️ Note: You may proceed with a manual DB install by injecting these SQL script (in the order they are here) into your DB, but **only in the case of a fresh kalkun install**. Don't do this if you upgrade, you will mess things up in your database:
+- `application/sql/DBENGINE/kalkun.sql`
+- `application/sql/DBENGINE/pbk_gammu.sql`
+- `application/sql/DBENGINE/pbk_kalkun.sql`
 
 ## Delete install file
 At the end of installation wizard, if it tells to do so, you must delete the `install` file yourself. It is likely the webserver hasn't the right to write to the directory. If you don't do so, you will be redirected to the begining of the installation wizard again. (Note: the installation wizard tries to do this automatically, but may fail due to lack of permission. Then you must delete it manually).
@@ -112,6 +131,9 @@ Write the value in `application/config/config.php` and enclose it in a call to `
 ```php
 $config['encryption_key'] = hex2bin('32_CHAR_LONG_ENC_KEY');
 ```
+
+## Set the environment to 'production'
+- CodeIgniter permits to use a http server environment variable named `CI_ENV`. By default we left it it `development`. You may want to change it to `production`. If your webserver is Apache's httpd it is set in  `.htaccess` file. However if you use another web server, set this environment variable in the configuration of your server. If set to `production` no errors will be reported. While if set to `developent`, the errors will be reported, what may be a security risk. More details in the [CodeIgniter documentation](https://codeigniter.com/userguide3/general/environments.html).
 
 ## Setup timezone
 Before you run kalkun, you should check the timezone of your PHP server is setup correctly. To do so, run

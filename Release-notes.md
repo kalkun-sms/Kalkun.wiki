@@ -120,3 +120,18 @@ http://localhost/kalkun/index.php/?action=compose&type=normal
 
 ### Dropped cubrid DB support
 There is no SQL script to create db for cubrid in gammu. See: https://github.com/gammu/gammu/tree/master/docs/sql. So we drop support. This hasn't been updated for years anyway.
+
+### Somes files have moved
+- SQL scripts went to `application/sql/` (instead of media/db)
+- all text files at the root of the project (except LICENSE) we moved to `docs/`
+
+### Debian packages
+- They are built on every merge to a git branch. Find them as artifacts on the github actions jobs.
+
+### Error management
+- The source code reports errors that were hidden before and where one didn't know what was happening. When PHP reports an error or an exception Kalkun shows a specific window with the error reported.
+- Note: error reporting can be disabled completely by setting the CI_ENV env. variable of the web server.
+- CodeIgniter permits to use a http server environment variable named `CI_ENV`. By default we left it it `development`. You may want to change it to `production`. If your webserver is Apache's httpd it is set in  `.htaccess` file. However if you use another web server, set this environment variable in the configuration of your server. If set to `production` no errors will be reported. While if set to `developent`, the errors will be reported, what may be a security risk. More details in the [CodeIgniter documentation](https://codeigniter.com/userguide3/general/environments.html).
+
+### Demo moder
+- When installing Kalkun on a server for testing & demo purposes, it is now possible to enable the "demo_mode" in the configuration. When enabled, this forbids modification of the password of the kalkun user.
