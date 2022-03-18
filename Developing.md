@@ -9,6 +9,7 @@ Kalkun is written in PHP, uses the CodeIgniter Framework and follow the MVC (Mod
 * [Pull request checklist](#Pull-request-checklist)
 * [Database schema](#Database-schema)
 * Whenever possible follow the [Cross Site Scripting Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html)
+* [Version numbering guidelines](#Version-numbering-guidelines)
 
 ---
 
@@ -134,3 +135,63 @@ Tables with blue mark is kalkun original tables.
 - **user_group** - Table to handle multiple group value on phonebook
 
 > Please note that tables relationship is handled by application coding, not database.
+
+
+# Version numbering guidelines
+Follow these guidelines for version numbering.
+
+These are to keep the order of version number correct in github release page (especially for -beta-X version), and in Debian packages (especially for -dev version).
+
+Version numbering is set in `application/config/kalkun_settings.php`.
+
+When tagging a commit for a release:
+- Remove the `-dev` suffix. You may also increase the version number.
+- Set the version `application/config/kalkun_settings.php` (*without* leading `v`. Eg. `0.8.0-beta-1`) on devel branch.
+- Then merge all changes from `devel` branch to `master` branch.
+- Then create the tag on the `master` branch *with* the leading `v` (eg. `v0.8.0-beta-1`)
+- Immediately, update the version in `application/config/kalkun_settings.php` to a newer version and add the `-dev` suffix.
+- Commit and push the master & devel branch, and the tags.
+- A release will be created automatically by a Github Actions job. (triggered by the tag event)
+
+For the version number in `application/config/kalkun_settings.php` follow the order as defined in [Debian comparison rules](#Extracts-from-debian-comparison-rule). To make it simple and with examples you may do it this way. Don't go from `-dev` to `-beta` (because `-dev` is considered higher than `-beta`), but from `X.X.X-dev` to `X.X.X`. `X.X.X` is considered higher than `X.X.X-dev`. `X.X.X` is also higher than `X.X`.
+
+Don't use beta9 → beta10 because in Gihub, beta10 is considered lower than beta9. So we do beta-9, then beta-10
+
+A correct scheme would be:
+```
+From 0.7.1          --> TAG on master
+Then 0.8-alpha-dev  --> on devel
+Then 0.8-alpha      --> TAG on master
+Then 0.8-beta-1-dev --> on devel
+Then 0.8-beta-1     --> TAG on master
+Then 0.8-beta-2-dev --> on devel
+Then 0.8-beta-2     --> TAG on master
+Then 0.8-rc-1-dev   --> on devel
+Then 0.8-rc-1       --> TAG on master
+Then 0.8            --> TAG on master
+```
+
+As for 0.8 we used 0.8-dev, we can't then pass to 0.8-beta which would be lower, so we go with 0.8.0-beta.
+We use this order which respects version ordering.
+```
+Kalkun version       Debian equivalent version
+0.8-dev           →  0.8~dev
+0.8.0-beta-1      →  0.8.0~beta~1
+0.8.0-beta-2-dev  →  0.8.0~beta~2~dev
+0.8.0-beta-2      →  0.8.0~beta~2
+0.8.0-rc-1-dev    →  0.8.0~rc~1~dev
+0.8.0             →  0.8.0
+```
+
+### Extracts from debian comparison rule
+Ref: [Debian comparison rules](https://www.debian.org/doc/debian-policy/ch-controlfields.html#version)
+
+> The strings are compared from left to right.
+
+> First the initial part of each string consisting entirely of non-digit characters is determined. These two parts (one of which may be empty) are compared lexically. If a difference is found it is returned. The lexical comparison is a comparison of ASCII values modified so that all the letters sort earlier than all the non-letters and so that a tilde sorts before anything, even the end of a part. For example, the following parts are in sorted order from earliest to latest: `~~`, `~~a`, `~`, the empty part, `a`.
+
+> Then the initial part of the remainder of each string which consists entirely of digit characters is determined. The numerical values of these two parts are compared, and any difference found is returned as the result of the comparison. For these purposes an empty string (which can only occur at the end of one or both version strings being compared) counts as zero.
+
+> These two steps (comparing and removing initial non-digit strings and initial digit strings) are repeated until a difference is found or both strings are exhausted.
+
+That's why in the debian package, we replace `-` by `~` in the version number. So that `0.8.0` is considered newer than `0.8.0-beta-1`.
