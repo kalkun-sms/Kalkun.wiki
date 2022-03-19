@@ -1,9 +1,18 @@
-## 0.8 (released: YYYY-MM-DD)
+## 0.8.0-beta-2 (released: YYYY-MM-DD)
 
-As of 2022-03-16
 
+## 0.8.0-beta-1 (released: 2022-03-19)
+
+* Bump version to 0.8.0-beta-1
+* Don't use PREG_UNMATCHED_AS_NULL. Since it appeared in PHP 7.2 (#453)
+* installer: fix syntax (#452)
+* i18n: add new labels (#451)
+* ci actions: add jobs to build prebuilt packages by php version (#455)
+* **cookie: set httpOnly to TRUE** (#449)
+* Add scripts to build 'dist' packages (#450)
+* composer.json: get php-ixr through packagist servers (#454)
 * update composer.json (license, & min PHP) (#448)
-* Add option to set CI_ENV (#446)
+* Add **option to set CI_ENV** (#446)
 * Installer improvements (#439)
 * add demo-mode option (#443)
 * fix forget_password when phone nb was not entered (#445)

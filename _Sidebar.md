@@ -41,6 +41,7 @@
     * [[SMS to XMPP|Plugin:-SMS-to-XMPP]]
     * [[SOAP Api|Plugin:-SOAP]]
     * [[STOP manager|Plugin:-Stop-manager]]
+    * [[Whitelist number|Plugin:-Whitelist-Number]]
     * [[XMLRPC Api|Plugin:-XMLRPC]]
     * [[How to write a Plugin|Plugin-creation]]
 

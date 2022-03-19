@@ -69,8 +69,9 @@ $config['encryption_key'] = hex2bin('32_CHAR_LONG_ENC_KEY');
 * The CodeIgniter methods that were used in Kalkun have been deprecated in CI3.
 Kalkun now does XSS filtering on output and not on input as suggested.
 
-### Cookie SameSite policy
-* It is set to 'Strict' (PR #402)
+### Cookie changes
+* SameSite policy is set to 'Strict' (PR #402)
+* httpOnly attribute is set to TRUE (PR #449)
 
 ### Redirection to the requested page
 * If when requesting a URL of Kalkun you are no more logged in, you get redirected to the login screen. Once logged it, you will be directed to the page you originally requested with the Query (?key=value...) attached to that URL. Any data POSTed will be kept until the first page reached after successful login.
@@ -133,5 +134,5 @@ There is no SQL script to create db for cubrid in gammu. See: https://github.com
 - Note: error reporting can be disabled completely by setting the CI_ENV env. variable of the web server.
 - CodeIgniter permits to use a http server environment variable named `CI_ENV`. By default we left it it `development`. You may want to change it to `production`. If your webserver is Apache's httpd it is set in  `.htaccess` file. However if you use another web server, set this environment variable in the configuration of your server. If set to `production` no errors will be reported. While if set to `developent`, the errors will be reported, what may be a security risk. More details in the [CodeIgniter documentation](https://codeigniter.com/userguide3/general/environments.html).
 
-### Demo moder
+### Demo mode
 - When installing Kalkun on a server for testing & demo purposes, it is now possible to enable the "demo_mode" in the configuration. When enabled, this forbids modification of the password of the kalkun user.

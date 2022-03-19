@@ -66,5 +66,6 @@ Once Gammu is set-up on your system you can [install Kalkun](#Setup) beside it.
 * [[SMS to XMPP|Plugin:-SMS-to-XMPP]]
 * [[SOAP Api|Plugin:-SOAP]]
 * [[STOP manager|Plugin:-Stop-manager]]: manage incoming SMS containing word 'STOP'
+* [[Whitelist number|Plugin:-Whitelist-Number]]
 * [[XMLRPC Api|Plugin:-XMLRPC]]
 * [[How to write a Plugin|Plugin-creation]]
