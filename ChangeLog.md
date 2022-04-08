@@ -1,5 +1,10 @@
-## 0.8.0-beta-2 (released: YYYY-MM-DD)
+## 0.8.0-beta-3 (released: YYYY-MM-DD)
 
+## 0.8.0-beta-2 (released: 2022-04-08)
+
+* Mainly fixes when running PHP 5.6 & PHP 8.1
+
+Full changelog: https://github.com/kalkun-sms/Kalkun/compare/v0.8.0-beta-1...v0.8.0-beta-2
 
 ## 0.8.0-beta-1 (released: 2022-03-19)
 
