@@ -5,7 +5,7 @@ Translating Kalkun to your own language is really easy.
     - If your language is not yet in Kalkun, get the [latest source code for English translation](
 https://raw.githubusercontent.com/kalkun-sms/Kalkun/devel/application/language/english/kalkun_lang.php).
 
-1. Open the file with a text editor and start translating each line. Translate only the part that is after the `=` sign. This is PHP syntax.
+1. Open the file with a text editor and start translating each line. Translate only the part that is after the `=` sign. This is PHP syntax, so you need to escape the `'` character by adding a backslash `\` before it. For example: `\'`.
 
 1. Be sure to leave the [placeholders](#Placeholders) unchanged. You can put them wherever you want in the translation label, but leave them as it.
 
@@ -28,15 +28,14 @@ $lang['My Folders'] = 'Berkas Pribadi';
 
 ##  Placeholders
 
-You may encounter placeholders like `{0}`, `{1}`, `%count%`... in the values. Please translate the text and keep these placeholders as is.
+You may encounter placeholders like `{0}`, `{1}`... in the values. Please translate the text and keep these placeholders as is.
 
-Placeholders like `{0}` or `{1}`... are replaced by PHP compile time. They follow the syntax of PHP [MessageFormatter class](https://www.php.net/manual/fr/class.messageformatter.php).
+Placeholders like `{0}` or `{1}`... are replaced by PHP at compile time. They follow the syntax of PHP [MessageFormatter class](https://www.php.net/manual/fr/class.messageformatter.php).
 
-Placeholders like `%count%` are for labels that are used in JavaScript. They will be replaced in JavaScript code.
 
 ## Submit your translation file
 Open (preferably) a [Pull Request](https://github.com/kalkun-sms/Kalkun/pulls) or file an [Issue](https://github.com/kalkun-sms/Kalkun/issues) with your file attached.
 
 For a new language:
 - be sure to create it an directory following codeigniter language (AKA idiom) naming scheme. See [CI3 Language Class](https://codeigniter.com/userguide3/libraries/language.html) and [list of idioms](https://github.com/bcit-ci/codeigniter3-translations/tree/develop/language).
-- please also add a copy for your language of the other used translation file. Typically `date_lang.php` & `pagination_lang.php`... See full list of these files in a any other language directory of kalkun. These translated files should be grabbed from [codeigniter3-translations repo](https://github.com/bcit-ci/codeigniter3-translations/tree/develop/language).
+- please also add a copy for your language of the other used translation file. Typically `date_lang.php` & `pagination_lang.php`... See full list of these files in any other language directory of kalkun. These translated files should be grabbed from [codeigniter3-translations repo](https://github.com/bcit-ci/codeigniter3-translations/tree/develop/language).
