@@ -1,4 +1,8 @@
-## 0.8.0-beta-3 (released: YYYY-MM-DD)
+## 0.8.0-beta-4 (released: YYYY-MM-DD)
+
+## 0.8.0-beta-3 (released: 2022-06-15)
+
+* Fix for users of PHP 8.1
 
 ## 0.8.0-beta-2 (released: 2022-04-08)
 
