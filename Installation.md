@@ -165,14 +165,20 @@ You are lucky, the Debian package maintainer did part of the configuration & set
 
 Maybe there is a deb package in the [latest release](../releases/) or [tag](../tags). Otherwise they are build on every commit.
 
-1. You can download the latest binaries & source packages in deb format on the
-github actions page:
-    1. go to https://github.com/kalkun-sms/Kalkun/actions?query=workflow%3APackaging++
-    1. filter the branch you wish to have the packages for
-    1. click on the header of the 1st workflow to get the most recent
-    1. download the "Debian packages" artifact
-    1. The archive also contains some dependencies that you may need if your distribution doesn't ship them.
-    1. Command to install kalkun core only and the dependencies would be:
+1. Download the binaries & source packages in deb format.
+    1. Get the Debian bundle from the [latest release](../releases/) or [tag](../tags) page. 
+    1. Alternatively, to get a more recent version, for example including the latest development commits, ou may  get the bundle from the github actions page. Find them this way:
+        1. go to https://github.com/kalkun-sms/Kalkun/actions?query=workflow%3APackaging++
+        1. filter the branch you wish to have the packages for
+        1. click on the header of the 1st workflow to get the most recent
+        1. download the "Debian packages" artifact
+
+1. Unpack the Debian bundle archive you downloaded and enter the unpack dir.
+
+1. The Debian bundle archive contains kalkun but also some dependencies that you may need if your distribution doesn't ship them.
+
+1. Install kalkun by running one of these commands:
+    1. To install kalkun core only and the dependencies:
     ```sh
     apt install \
       ./php-*.deb \
