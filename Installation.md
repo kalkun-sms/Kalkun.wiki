@@ -163,10 +163,10 @@ You should change the password after login for security issue.
 
 You are lucky, the Debian package maintainer did part of the configuration & setup job for you.
 
-Maybe there is a deb package in the [latest release](../releases/) or [tag](../tags). Otherwise they are build on every commit.
+Debian packages (source & binary) are provided in a tarball named 'Debian bundle' that you can find in the [latest release](../releases/) or [tag](../tags) pages. They are also built on every commit.
 
-1. Download the binaries & source packages in deb format.
-    1. Get the Debian bundle from the [latest release](../releases/) or [tag](../tags) page. 
+1. Download the Debian bundle:
+    1. Get it from the [latest release](../releases/) or [tag](../tags) page. 
     1. Alternatively, to get a more recent version, for example including the latest development commits, ou may  get the bundle from the github actions page. Find them this way:
         1. go to https://github.com/kalkun-sms/Kalkun/actions?query=workflow%3APackaging++
         1. filter the branch you wish to have the packages for
@@ -179,14 +179,14 @@ Maybe there is a deb package in the [latest release](../releases/) or [tag](../t
 
 1. Install kalkun by running one of these commands:
     1. To install kalkun core only and the dependencies:
-    ```sh
-    apt install \
-      ./php-*.deb \
-      ./kalkun_*.deb
-    ```
+        ```sh
+        apt install \
+          ./php-*.deb \
+          ./kalkun_*.deb
+        ```
     1. Optionally, you may install plugins.
-    ```sh
-    apt install ./kalkun-plugins*.deb
-    ```
+        ```sh
+        apt install ./kalkun-plugins*.deb
+        ```
 1. Continue the installation instructions from [Configure the connection to the database](#Configure-the-connection-to-the-database)
 1. You may also read the README.Debian at /usr/share/doc/kalkun/
