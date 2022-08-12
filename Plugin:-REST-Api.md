@@ -5,7 +5,7 @@ The REST API takes these parameters.
 - `message` (mandatory) : your text message
 - `SenderID` (optional)
 
-Both have to be correctly URL-encoded. For example, the plus sign `+` must be replaced by `%2B` (otherwise `+` is  interpreted as a space character).
+The fields have to be correctly URL-encoded. For example, the plus sign `+` must be replaced by `%2B` (otherwise `+` is  interpreted as a space character). Space character would have to be `%20`.
 
 URL for `+123456`, would be:
 ```
@@ -14,7 +14,7 @@ http://kalkun-url/index.php/plugin/rest_api/send_sms?phoneNumber=%2B123456&messa
 If you want to set a SenderID, add this additional parameter to the URL : `&SenderID=`
 
 
-You can test this either by entering this URL in your browser, or by using curl you can do:
+You can test this either by entering this URL in your browser, or by using `curl` this way:
 ```
 curl http://kalkun-url/index.php/plugin/rest_api/send_sms?phoneNumber=%2B123456&message=testing
 ```
