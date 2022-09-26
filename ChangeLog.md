@@ -1,4 +1,11 @@
-## 0.8.0-beta-4 (released: YYYY-MM-DD)
+## 0.8.0 (released: YYYY-MM-DD)
+
+## 0.8.0-rc-1 (released: 2022-09-26)
+
+* disallow change of kalkun username in demo mode
+* validate phonenumber in the settings
+* fix detection whether user is logged in (#476)
+* updage javascript libraries to jquery 3.6.1, jQuery Validation Plugin 1.19.5, jquery-ui 1.13.2
 
 ## 0.8.0-beta-3 (released: 2022-06-15)
 
