@@ -120,7 +120,7 @@ http://localhost/kalkun/index.php/?action=compose&type=normal
 * The plugin now uses [datto/json-rpc-http](https://github.com/datto/php-json-rpc-http/) which implements the JSONRPC 2.0 standard. In the previous version of Kalkun, it was JSONRPC 1.1 standard
 
 ### Browser support
-* With upgrade of jQuery to v3.6.0, you need a modern browser. See [jQuery Browser Support](https://jquery.com/browser-support/)
+* With upgrade of jQuery to v3.6.1, you need a modern browser. See [jQuery Browser Support](https://jquery.com/browser-support/)
 * The older Statistics display tool (open-flash-chart based on adobe flash player) is replaced by a [Chart.js](https://www.chartjs.org)
 
 ### Dropped cubrid DB support
