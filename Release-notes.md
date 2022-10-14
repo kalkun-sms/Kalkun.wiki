@@ -5,7 +5,7 @@
 
 ### Min/max version of PHP
 * Minimum version of PHP is now 5.6
-* Code updated to work on PHP >= 7
+* Code updated to work on PHP >= 7 up to PHP 8.1
 
 ### Library updates
 * You need PHP [Composer](https://getcomposer.org/) tool. Many libraries that used to be copied in the source code of Kalkun have been removed from the code base. They are now fetched using PHP `composer`.
