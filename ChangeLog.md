@@ -1,4 +1,6 @@
-## 0.8.0 (released: YYYY-MM-DD)
+## 0.8.0 (released: 2022-10-14)
+
+* Identical to 0.8.0-rc-1
 
 ## 0.8.0-rc-1 (released: 2022-09-26)
 
