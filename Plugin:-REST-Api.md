@@ -15,8 +15,8 @@ If you want to set a SenderID, add this additional parameter to the URL : `&Send
 
 
 You can test this either by entering this URL in your browser, or by using `curl` this way:
-```
-curl http://kalkun-url/index.php/plugin/rest_api/send_sms?phoneNumber=%2B123456&message=testing
+```shell
+curl "http://kalkun-url/index.php/plugin/rest_api/send_sms?phoneNumber=%2B123456&message=test%20message"
 ```
 
 ## Configuration
