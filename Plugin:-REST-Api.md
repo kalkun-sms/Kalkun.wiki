@@ -19,6 +19,17 @@ You can test this either by entering this URL in your browser, or by using `curl
 curl http://kalkun-url/index.php/plugin/rest_api/send_sms?phoneNumber=%2B123456&message=testing
 ```
 
+## Configuration
+
+It is possible to configure various elements of the REST Api plugin. Set the configuration in `application/plugins/rest_api/config/rest.php`
+
+If the plugin is configured to use the database - which is the case if you use any of `rest_enable_keys`, `rest_enable_logging`, `rest_enable_access` or `rest_enable_limits` - be sure to:
+- set `rest_database_group` to a value available in `application/config/database.php`.
+- create the tables in the database referenced by that `rest_database_group`. The SQL queries to created the tables are available in `application/plugins/rest_api/config/rest.php`.
+- in case you chose custom names for the tables, update the  value of the `*_table` fields
+
+
+
 ## How to enable/disable it?
 This is a plugin:
 - To enable, install the plugin in Kalkun
