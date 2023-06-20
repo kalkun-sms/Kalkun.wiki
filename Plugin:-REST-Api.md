@@ -25,8 +25,8 @@ It is possible to configure various elements of the REST Api plugin. Set the con
 
 If the plugin is configured to use the database - which is the case if you use any of `rest_enable_keys`, `rest_enable_logging`, `rest_enable_access` or `rest_enable_limits` - be sure to:
 - set `rest_database_group` to a value available in `application/config/database.php`. For example if you store everything in the same database, it is likely you have to set it to the same value as the one of `$active_group` in `application/config/database.php` which by default is `kalkun_mysql`.
-- create the tables in the database referenced by that `rest_database_group`. The SQL queries to created the tables are available in `application/plugins/rest_api/config/rest.php`.
-- in case you chose custom names for the tables, update the  value of the `*_table` fields
+- create the tables in the database referenced by that `rest_database_group`. The SQL queries to create the tables are available in `application/plugins/rest_api/config/rest.php`.
+- in case you choose custom names for the tables, update the  value of the `*_table` fields as well.
 
 
 
