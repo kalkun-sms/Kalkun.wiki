@@ -164,7 +164,7 @@ You should change the password after login for security issue.
 You are lucky, the Debian package maintainer did part of the configuration & setup job for you.
 
 #### Since Jul/2023:
-Release builds and snapshots are available on the [kalkun PPA](https://launchpad.net/~kalkun). Details instructions on how to use it are there.
+Release builds and snapshots are available on the [kalkun PPA](https://launchpad.net/~kalkun). Details on how to use it are there.
 
 #### Before Jul/2023:
 Debian packages (source & binary) are provided in a tarball named 'Debian bundle' that can be found in the [latest release](../releases/) or [tag](../tags) pages. They are also built on every commit.
