@@ -161,37 +161,38 @@ You should change the password after login for security issue.
 
 ## Debian and related
 
-You are lucky, the Debian package maintainer did part of the configuration & setup job for you.
+Installing on Debian and derivatives systems like Ubuntu is easier since Debian packages are available. Most of the installation steps are already made by the package.
 
-#### Since Jul/2023:
-Release builds and snapshots are available on the [kalkun PPA](https://launchpad.net/~kalkun). Details on how to use it are there.
-
-#### Before Jul/2023:
-Debian packages (source & binary) are provided in a tarball named 'Debian bundle' that can be found in the [latest release](../releases/) or [tag](../tags) pages. They are also built on every commit.
-
-1. Download the Debian bundle:
-    1. Get it from the [latest release](../releases/) or [tag](../tags) page. 
-    1. Alternatively, to get a more recent version, for example including the latest development commits, ou may  get the bundle from the github actions page. Find them this way:
+There are various sources to get the packages from:
+  - For the releases
+    - [kalkun PPA](https://launchpad.net/~kalkun/+archive/ubuntu/kalkun-releases) (since Jul/2023) for releases.
+    - [Releases](../releases/) page.
+  - For daily snapshots (produced on every commit)
+    - [kalkun PPA](https://launchpad.net/~kalkun/+archive/ubuntu/kalkun-snapshots) (since Jul/2023) the latest snapshot.
+    - Get the bundle for the commit which you are interested in, on the github actions page. Find them this way:
         1. go to https://github.com/kalkun-sms/Kalkun/actions?query=workflow%3APackaging++
         1. filter the branch you wish to have the packages for
         1. click on the header of the 1st workflow to get the most recent
-        1. download the "Debian packages" artifact
+        1. download the "Debian packages" artifact (it probably requires to login with your Github account)
 
-1. Unpack the Debian bundle archive you downloaded and enter the unpack dir.
+Installation steps:
+  - If you use the PPA, follow the installation instructions there
+  - If you you a debian bundle from github
+      1. Unpack the Debian bundle archive you downloaded and enter the unpack dir.
 
-1. The Debian bundle archive contains kalkun but also some dependencies that you may need if your distribution doesn't ship them.
+      1. The Debian bundle archive contains kalkun but also some dependencies that you may need if your distribution doesn't ship them.
 
-1. Install kalkun by running one of these commands:
-    1. To install kalkun core only and the dependencies:
-        ```sh
-        apt install \
-          ./php-*.deb \
-          ./kalkun_*.deb
-        ```
-    1. Optionally, you may install plugins.
-        ```sh
-        apt install ./kalkun-plugins*.deb
-        ```
+      1. Install kalkun by running one of these commands:
+          1. To install kalkun core only and the dependencies:
+              ```sh
+              apt install \
+                ./php-*.deb \
+                ./kalkun_*.deb
+              ```
+          1. Optionally, you may install plugins.
+              ```sh
+              apt install ./kalkun-plugins*.deb
+              ```
 #### Once you have installed kalkun package
 1. Continue the installation instructions from [Configure the connection to the database](#Configure-the-connection-to-the-database)
 1. You may also read the README.Debian at /usr/share/doc/kalkun/
