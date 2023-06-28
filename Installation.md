@@ -14,6 +14,10 @@ For this we use Composer which must be installed on your system. From the root d
 composer install
 ```
 
+If `composer install` fails, read the error messages. You may need to run `composer update` instead.
+
+### Alternatively
+
 In case you plan to deploy Kalkun on a server that has a different version of PHP than the one on your system, you can target a specific version of PHP by adding this into composer.json. For example for PHP 7.1.24:
 ```json
 ...
