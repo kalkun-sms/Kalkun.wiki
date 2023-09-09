@@ -1,3 +1,7 @@
+## 0.8.1 (released: 2023-09-09)
+
+* update to upstream's RestController 3.1.5
+
 ## 0.8.1-beta-1 (released: 2023-07-06)
 
 * Add support for **PHP 8.2**
