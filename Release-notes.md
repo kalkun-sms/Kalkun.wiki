@@ -1,7 +1,7 @@
 ## Version 0.8.1
 
 * Add support for **PHP 8.2**
-* **Rest_api** plugin was updated to use RestController library version 3.1.4 from https://github.com/chriskacerguis/codeigniter-restserver.git
+* **Rest_api** plugin was updated to use RestController library version 3.1.5 from https://github.com/chriskacerguis/codeigniter-restserver.git
   By default it will return the result in `json` format. Before kalkun 0.8.1, the output was in xml. You can set the format back to `xml` in the configuration file of the plugin.
 * **nusoap** is now taken from composer instead of being shipped as a file in Kalkun
 * update **jquery** (to 3.7.0), **chartjs** (to 4.3.0, but keep compatibility with 2.x & 3.x)
