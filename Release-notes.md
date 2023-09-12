@@ -1,6 +1,7 @@
 ## Version 0.8.1
 
 * Add support for **PHP 8.2**
+  - If you run PHP 8.2 you will need a version of CodeIgniter 3 that supports PHP 8.2. At the time of the release of Kalkun 0.8.1, codeigniter latest version is 3.1.13 which doesn't support PHP 8.2. Until it is updated you will have to patch it manually by taking the changes from this [Pull Request that adds PHP 8.2 support to CI3](https://github.com/bcit-ci/CodeIgniter/pull/6173).
 * **Rest_api** plugin was updated to use RestController library version 3.1.5 from https://github.com/chriskacerguis/codeigniter-restserver.git
   By default it will return the result in `json` format. Before kalkun 0.8.1, the output was in xml. You can set the format back to `xml` in the configuration file of the plugin.
 * **nusoap** is now taken from composer instead of being shipped as a file in Kalkun
