@@ -1,3 +1,7 @@
+### Update 2023-11-06
+The provider's webpage requires 2FA instead of the original captcha. The gateway is therefore broken and cannot be fixed anymore.
+
+#### Original documentation
 You can send SMS via T-Mobile CZ web portal with this Alternate gateway. No support for receiving SMS. Customer registration in T-Zones needed. Please accept and follow their terms and conditions. Sending SMS to other mobile providers will cost you money!
 
 ### Configuration
