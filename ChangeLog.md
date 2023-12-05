@@ -1,3 +1,7 @@
+## 0.8.2.1 (released: 2023-12-05)
+
+* update LICENSE file (forgotten in 0.8.2)
+
 ## 0.8.2 (released: 2023-12-05)
 
 * Add support for **PHP 8.3**
