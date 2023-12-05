@@ -1,3 +1,7 @@
+## Version 0.8.2.1
+
+* update LICENSE file (forgotten in 0.8.2)
+
 ## Version 0.8.2
 
 * Add support for **PHP 8.3**
