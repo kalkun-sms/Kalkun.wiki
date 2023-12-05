@@ -1,3 +1,10 @@
+## 0.8.2 (released: 2023-12-05)
+
+* Add support for **PHP 8.3**
+* Change kalkun license to **GPL-2.0-or-later** (instead of GPL-3.0-or-later)
+* drop '**emoticons**' option
+* update to **jquery** 3.7.1
+
 ## 0.8.1 (released: 2023-09-09)
 
 * update to upstream's RestController 3.1.5
