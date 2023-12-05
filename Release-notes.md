@@ -1,3 +1,10 @@
+## Version 0.8.2
+
+* Add support for **PHP 8.3**
+* Change kalkun license to **GPL-2.0-or-later** (instead of GPL-3.0-or-later)
+* drop '**emoticons**' option
+* update to **jquery** 3.7.1
+
 ## Version 0.8.1
 
 * Add support for **PHP 8.2**
