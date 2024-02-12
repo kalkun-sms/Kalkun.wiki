@@ -14,7 +14,7 @@ For this we use Composer which must be installed on your system. From the root d
 composer install
 ```
 
-If `composer install` fails, read the error messages. You may need to run `composer update` instead.
+If `composer install` fails, read the error messages. You may need to run `composer update`, or `composer install --ignore-platform-reqs` instead.
 
 ### Alternatively
 
