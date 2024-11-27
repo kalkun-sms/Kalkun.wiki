@@ -1,3 +1,10 @@
+## 0.8.3-beta-1
+
+* Add support for **PHP 8.3**
+* **migrate plugin system to CI3**. (Closes: #518)
+  - You are advised to **backup your database** before updating because the update will update the 'plugins' table.
+  - At the first time you run kalkun after the update you will have to go through the installer (keep the 'install' file so that it enters the installer/updater, remove it when the installation screens tells you to do so). kalkun will automatically migrate the 'plugins' table in the database while progressing through the installation screens.
+
 ## Version 0.8.2.1
 
 * update LICENSE file (forgotten in 0.8.2)
