@@ -1,3 +1,17 @@
+## 0.8.3-beta-1 (released: 2024-11-27)
+
+* Add support for **PHP 8.4**
+* **migrate plugin system to CI3**. (Closes: #518). See release notes.
+* use cweagans/composer-patches (instead of vaimo/composer-patches) for patching
+* fix some deprecation errors for PHP 8.1, 8.2, 8.3
+* update composer.lock
+* remove jquerycssmenu.css, replace ul/li by button tag (#511)
+* fix bug in b8 spam filter to support PHP >= 8.1 (when using postgresql)
+* github actions
+  - run tests on php version from 5.6 to latest stable.
+  - update some actions to newer versions
+  - run check_code with php 8.2
+
 ## 0.8.2.1 (released: 2023-12-05)
 
 * update LICENSE file (forgotten in 0.8.2)
