@@ -1,3 +1,14 @@
+## 0.8.3-rc-1 (released: 2024-12-13)
+
+* update js libs to latest versions (chart, jquery-ui, autosize, jquery.field)
+* remove executable bit on some php files
+* Add button to process incoming message (in inbox)
+* display timezone in the header
+* disallow changing admin 'level' of kalkun user in demo mode
+* curl api: fixes for php 8.0 & reformat some output messages.
+* set kalkun user phone number to '+123456'
+* small changes in comments and docs
+
 ## 0.8.3-beta-1 (released: 2024-11-27)
 
 * Add support for **PHP 8.4**
