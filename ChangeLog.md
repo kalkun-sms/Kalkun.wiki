@@ -1,6 +1,7 @@
 ## 0.8.3-rc-1 (released: 2024-12-13)
 
 * update js libs to latest versions (chart, jquery-ui, autosize, jquery.field)
+* drop modernizr
 * remove executable bit on some php files
 * Add button to process incoming message (in inbox)
 * display timezone in the header
