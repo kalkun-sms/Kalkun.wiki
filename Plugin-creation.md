@@ -15,10 +15,10 @@ For example, if you have a plugin called `my_plugin` then it must be placed in `
 The core file must contain :
 - the [header](#Header), 
 - and 
-  - for Kalkun < 0.8.3: the [utility function](#Utility-function).
-  - for Kalkun >= 0.8.3: a [class named `Plugin_name_plugin`](#Plugin-class) which extends the abstract class `CI3_plugin_system` (found in `libraries/abstract.plugins.php`)
+  - for Kalkun < 0.8.3: the [utility function](##utility-function-for-kalkun--083).
+  - for Kalkun >= 0.8.3: a [class named `Plugin_name_plugin`](#plugin-class-for-kalkun--083) which extends the abstract class `CI3_plugin_system` (found in `libraries/abstract.plugins.php`)
 
-You may also [add a hook](#Adding-a-hook).
+You may also [add a hook](#adding-a-hook).
 
 ### Header
 Every plugin must have a header containing information about the plugin. This information is inserted into database.
