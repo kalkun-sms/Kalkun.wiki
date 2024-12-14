@@ -12,9 +12,13 @@ A plugin must have a core file, also named: `plugin_name.php`.
 For example, if you have a plugin called `my_plugin` then it must be placed in `application/plugins/my_plugin/` and the core file is `application/plugins/my_plugin/my_plugin.php`.
 
 ## Core file
-The core file must contain the [header](#Header), and the [utility function](#Utility-function).
+The core file must contain :
+- the [header](#Header), 
+- and 
+  - for Kalkun < 0.8.3: the [utility function](#Utility-function).
+  - for Kalkun >= 0.8.3: a [class named `Plugin_name_plugin`](#Plugin-class) which extends the abstract class `CI3_plugin_system` (found in `libraries/abstract.plugins.php`)
 
-You may also [add a hook](#Adding-a-hook)
+You may also [add a hook](#Adding-a-hook).
 
 ### Header
 Every plugin must have a header containing information about the plugin. This information is inserted into database.
@@ -29,7 +33,7 @@ Every plugin must have a header containing information about the plugin. This in
 */
 ```
 
-### Utility function
+### Utility function (for Kalkun < 0.8.3)
 The core file must include these utility function.
 
 Utility function name must be prefixed with the plugin name followed by an underscore.
@@ -58,36 +62,150 @@ function simple_autoreply_deactivate()
 }
 ```
 
-### Adding a hook
-1. First you need to register the hook. Do it this way:
+### Plugin class (for Kalkun >= 0.8.3)
+```php
+class Simple_autoreply_plugin extends CI3_plugin_system {
 
-```php
-add_action(HOOK_NAME, FUNCTION_NAME, PRIORITY);
-```
-For example:
-```php
-add_action("message.incoming.before", "simple_autoreply", 11);
-```
+	use plugin_trait;
 
-1. Create the function you just referenced in `add_action`.
-For example:
-**Function `simple_autoreply`:**
-```php
-function simple_autoreply($sms)
-{
-	$config = simple_autoreply_initialize();
-	$CI =& get_instance();
-	$CI->load->model('Message_model');
-	$data['coding'] = 'default';
-	$data['class'] = '1';
-	$data['dest'] = $sms->SenderNumber;
-	$data['date'] = date('Y-m-d H:i:s');
-	$data['message'] = $config['message'];
-	$data['delivery_report'] = 'default';
-	$data['uid'] = $config['uid'];
-	$CI->Message_model->send_messages($data);
+	public function __construct()
+	{
+		parent::__construct();
+		// Add hook for incoming message below if required
+	}
+
+	// ------------------------------------------------------------------------
+
+	/**
+	* Install Plugin
+	*
+	* Anything that needs to happen when this plugin gets installed
+	*
+	* @access public
+	* @since   0.1.0
+	* @return bool    TRUE by default
+	*/
+	public static function install($data = NULL)
+	{
+		return TRUE;
+	}
+
+	// ------------------------------------------------------------------------
+
+	/**
+	* Activate Plugin
+	*
+	* Anything that needs to happen when this plugin gets activate
+	*
+	* @access public
+	* @since   0.1.0
+	* @return bool    TRUE by default
+	*/
+	public function activate($data = NULL)
+	{
+		return TRUE;
+	}
+
+	// ------------------------------------------------------------------------
+
+	/**
+	* Deactivate Plugin
+	*
+	* Anything that needs to happen when this plugin gets deactivate
+	*
+	* @access public
+	* @since   0.1.0
+	* @return bool    TRUE by default
+	*/
+	public function deactivate($data = NULL)
+	{
+		return TRUE;
+	}
 }
 ```
+
+### Adding a hook
+#### For Kalkun < 0.8.3
+1. First you need to register the hook. Do it this way:
+
+    ```php
+    add_action(HOOK_NAME, FUNCTION_NAME, PRIORITY);
+    ```
+
+    For example:
+    ```php
+    add_action("message.incoming.before", "simple_autoreply", 11);
+    ```
+
+1. Create the function you just referenced in `add_action`.
+    For example:
+    **Function `simple_autoreply`:**
+    ```php
+    function simple_autoreply($sms)
+    {
+    	$config = simple_autoreply_initialize();
+    	$CI =& get_instance();
+    	$CI->load->model('Message_model');
+    	$data['coding'] = 'default';
+    	$data['class'] = '1';
+    	$data['dest'] = $sms->SenderNumber;
+    	$data['date'] = date('Y-m-d H:i:s');
+    	$data['message'] = $config['message'];
+    	$data['delivery_report'] = 'default';
+    	$data['uid'] = $config['uid'];
+    	$CI->Message_model->send_messages($data);
+    }
+    ```
+
+#### For Kalkun >= 0.8.3
+
+It is possible to register the hook in two ways: **action** or **filter**. An **action** will just fire off a function when the tag is called, a **filter** will parse data and return the modified data. This behavior is slightly different than in Kalkun < 0.8.3 which only had **action** and behaved like **filter** in kalkun >= 0.8.3
+
+- `add_action()` work differently than the `add_action()` in kalkun < 0.8.3
+- `add_filter()` works the same way as `add_action()` in kalkun < 0.8.3
+
+1. Registering the hook has to be done inside the constructor.
+    
+    ```php
+    	public function __construct()
+    	{
+    		parent::__construct();
+    		// Add hook for incoming message
+    		add_action(HOOK_NAME, FUNCTION_NAME, PRIORITY);
+    	}
+    ```
+    
+    `FUNCTION_NAME` should be:
+    - either the name of a function
+    - or of an array with object or class, function name.
+    
+    For example:
+    ```php
+    	public function __construct()
+    	{
+    		parent::__construct();
+    		// Add hook for incoming message
+    		add_filter('message.incoming.before', array($this, 'simple_autoreply'), 11);
+    	}
+    ```
+    
+1. Create the function you just referenced in `add_filter`. **Put it inside the class.**
+    
+    ```php
+    	function simple_autoreply($sms)
+    	{
+    		$config = Plugin_helper::get_plugin_config('simple_autoreply');
+    		$CI = &get_instance();
+    		$CI->load->model('Message_model');
+    		$data['class'] = '1';
+    		$data['dest'] = $sms->SenderNumber;
+    		$data['date'] = date('Y-m-d H:i:s');
+    		$data['message'] = $config['message'];
+    		$data['delivery_report'] = 'default';
+    		$data['uid'] = $config['uid'];
+    		$CI->Message_model->send_messages($data);
+    	}
+    ```
 
 #### Available hooks
 * message.incoming.before
