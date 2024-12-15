@@ -35,11 +35,38 @@ composer update --no-dev
 ```
 
 ## Configure Daemon & outbox_queue scripts
-The "daemon" task is to manage inbox and autoreply. It is called by php-cli whenever new messages arrive.
 
-* This is done by setting the value of the `runonreceive` directive in the gammu-smsd configuration file (smsdrc). On Debian/Ubuntu systems you will find it at `/etc/gammu-smsdrc`
+The "daemon" task is to manage inbox and autoreply. It is invoked by `gammu-smsd` whenever new messages arrive. Gammu-smsd calls a script (batch script on windows, shell script on linux/unix).
 
     ⚠️ **Important:** You must configure the "daemon" otherwise you will not see the messages in your inbox.
+
+* Set correct path (to `php` command and `daemon.php`) on `daemon.sh` or `daemon.bat`:
+    ```sh
+    # Configure this (use absolute path)
+    PHP=/usr/bin/php # php cli path
+    DAEMON=/path/to/kalkun/scripts/daemon.php # daemon.php path
+    ```
+* Set correct path (to `php` command and `outbox_queue.php`) on `outbox_queue.sh` or `outbox_queue.bat`:
+    ```sh
+    # Configure this (use absolute path)
+    PHP=/usr/bin/php # php cli path
+    DAEMON=/path/to/kalkun/scripts/outbox_queue.php # outbox_queue.php path
+    ```
+
+* On linux/unix, make sure that the daemon & outbox_queue scripts are executable.
+    ```sh
+    sudo chmod +x daemon.php daemon.sh daemon.bat
+    ```
+
+* Change URI path in `daemon.php` and `outbox_queue.sh`. Default is:
+    ```php
+    // Please configure this
+    $url = "http://localhost/kalkun";
+    ```
+
+## Configure gammu-smsd
+
+* `Gammu-smsd` has to be configured so that it invokes the daemon on each new incoming message. This is done by setting the value of the `runonreceive` directive in the gammu-smsd configuration file (smsdrc). On Debian/Ubuntu systems you will find it at `/etc/gammu-smsdrc`.
 
     * For example on Unix (using shell script):
     ```
@@ -54,30 +81,6 @@ The "daemon" task is to manage inbox and autoreply. It is called by php-cli when
     ```
 
     ⚠️ **Warning:** It always a good idea to move the scripts directory outside the www, so it’s not accessible from browser.
-
-* Set correct path (to `php-cli` and `daemon.php`) on `daemon.sh` or `daemon.bat`:
-    ```sh
-    # Configure this (use absolute path)
-    PHP=/usr/bin/php # php cli path
-    DAEMON=/path/to/kalkun/scripts/daemon.php # daemon.php path
-    ```
-* Set correct path (to `php-cli` and `outbox_queue.php`) on `outbox_queue.sh` or `outbox_queue.bat`:
-    ```sh
-    # Configure this (use absolute path)
-    PHP=/usr/bin/php # php cli path
-    DAEMON=/path/to/kalkun/scripts/outbox_queue.php # outbox_queue.php path
-    ```
-
-* Make sure that the daemon & outbox_queue scripts are executable.
-    ```sh
-    sudo chmod +x daemon.php daemon.sh daemon.bat
-    ```
-
-* Change URI path in `daemon.php` and `outbox_queue.sh`. Default is:
-    ```php
-    // Please configure this
-    $url = "http://localhost/kalkun";
-    ```
 
 **Troubleshooting:**
 
