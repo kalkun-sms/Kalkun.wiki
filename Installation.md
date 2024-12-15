@@ -38,7 +38,7 @@ composer update --no-dev
 
 The "daemon" task is to manage inbox and autoreply. It is invoked by `gammu-smsd` whenever new messages arrive. Gammu-smsd calls a script (batch script on windows, shell script on linux/unix).
 
-    ⚠️ **Important:** You must configure the "daemon" otherwise you will not see the messages in your inbox.
+⚠️ **Important:** You must configure the "daemon" otherwise you will not see the messages in your inbox.
 
 * Set correct path (to `php` command and `daemon.php`) on `daemon.sh` or `daemon.bat`:
     ```sh
@@ -69,18 +69,25 @@ The "daemon" task is to manage inbox and autoreply. It is invoked by `gammu-smsd
 * `Gammu-smsd` has to be configured so that it invokes the daemon on each new incoming message. This is done by setting the value of the `runonreceive` directive in the gammu-smsd configuration file (smsdrc). On Debian/Ubuntu systems you will find it at `/etc/gammu-smsdrc`.
 
     * For example on Unix (using shell script):
-    ```
-    [smsd]
-    runonreceive = /var/www/html/kalkun/scripts/daemon.sh
-    ```
+        ```
+        [smsd]
+        runonreceive = /var/www/html/kalkun/scripts/daemon.sh
+        ```
+    * If you use the Debian package the path is as follows:
+        ```
+        [smsd]
+        RunOnReceive = /usr/share/kalkun/scripts/daemon.sh
+        ```
 
     * Or if you use Windows (using batch file):
-    ```
-    [smsd]
-    runonreceive = C:\xampp\htdocs\kalkun\scripts\daemon.bat
-    ```
+        ```
+        [smsd]
+        runonreceive = C:\xampp\htdocs\kalkun\scripts\daemon.bat
+        ```
 
     ⚠️ **Warning:** It always a good idea to move the scripts directory outside the www, so it’s not accessible from browser.
+
+ * After having updated the configuration, **restart the gammu-smsd** service for the changes to take effect.
 
 **Troubleshooting:**
 
