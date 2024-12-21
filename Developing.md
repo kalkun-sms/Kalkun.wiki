@@ -10,6 +10,7 @@ Kalkun is written in PHP, uses the CodeIgniter Framework and follow the MVC (Mod
 * [Database schema](#Database-schema)
 * Whenever possible follow the [Cross Site Scripting Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html)
 * [Version numbering guidelines](#Version-numbering-guidelines)
+* [Running PHPUnit within netbeans](#running-phpunit-within-netbeans)
 
 ---
 
@@ -195,3 +196,14 @@ Ref: [Debian comparison rules](https://www.debian.org/doc/debian-policy/ch-contr
 > These two steps (comparing and removing initial non-digit strings and initial digit strings) are repeated until a difference is found or both strings are exhausted.
 
 That's why in the debian package, we replace `-` by `~` in the version number. So that `0.8.0` is considered newer than `0.8.0-beta-1`.
+
+# Running PHPUnit within netbeans
+
+It is possible to run the phpunit tests from within netbeans.
+
+In the project properties, go to Testing > PHPUnit.
+- Check "Use XML Configuration" → `<PROJECT_ROOT>/application/tests/phpunit.xml`
+- Check "Use Custom PHPUnit Script" → `<PROJECT_ROOT>/vendor/bin/phpunit`
+- Check "Test project using just 'phpunit' command"
+
+To enable code coverage also, Right click on the project > Code Coverage > Collect and display code coverage. In case it doesn't work, check https://stackoverflow.com/a/79299834/15401262
