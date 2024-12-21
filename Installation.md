@@ -18,13 +18,18 @@ If `composer install` fails, read the error messages. You may need to run `compo
 
 ### Alternatively
 
-In case you plan to deploy Kalkun on a server that has a different version of PHP than the one on your system, you can target a specific version of PHP by adding this into composer.json. For example for PHP 7.1.24:
+In case you plan to deploy Kalkun on a server that has a different version of PHP than the one on your system, you can target a specific version of PHP. For example for PHP 7.1.24, run:
+
+```sh
+composer config platform.php 7.1.24
+```
+
+It adds this to your composer.json. 
 ```json
 ...
     "config": {
         "platform": {
             "php": "7.1.24",
-            "ext-mbstring": "7.1.24"
         }
     },
 ...
