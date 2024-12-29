@@ -207,3 +207,18 @@ In the project properties, go to Testing > PHPUnit.
 - Check "Test project using just 'phpunit' command"
 
 To enable code coverage also, Right click on the project > Code Coverage > Collect and display code coverage. In case it doesn't work, check https://stackoverflow.com/a/79299834/15401262
+
+## Debug phpunit tests with netbeans
+- In "project properties > Run configuration > Run as Local website > Advanced properties", set to 'Do Not Open Web Browser'.
+- In the shell, set this environment variable
+    ```
+    XDEBUG_CONFIG='idekey=netbeans-xdebug'
+    ```
+- Run phpunit from the shell.
+    For example:
+    ```
+    XDEBUG_CONFIG="idekey=netbeans-xdebug" vendor/bin/phpunit -c application/tests/
+    ```
+- Sources:
+    - https://data.agaric.com/debugging-phpunit-integration-tests-run-from-command-line-netbeans
+    - https://doh.ms/2011/05/13/debugging-phpunit-tests-in-netbeans-with-xdebug/
