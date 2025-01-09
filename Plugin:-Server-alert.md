@@ -3,7 +3,7 @@ This tool uses `fsockopen` function to scan running service port.
 
 > **Note:** Make sure your firewall doesn't block the port scan
 
-> **IMPORTANT:** You need php-cli (http://www.php-cli.com/) to use this plugin.
+> **IMPORTANT:** You need php-cli (php command line) to use this plugin.
 
 ## Field description
 ```
