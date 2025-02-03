@@ -1,3 +1,7 @@
+## 0.8.3-rc-2 (released: 2025-02-03)
+
+* Detailed [Changelog](https://github.com/kalkun-sms/Kalkun/compare/v0.8.3-rc-1...v0.8.3-rc-2)
+
 ## 0.8.3-rc-1 (released: 2024-12-13)
 
 * update js libs to latest versions (chart, jquery-ui, autosize, jquery.field)
