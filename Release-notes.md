@@ -1,3 +1,9 @@
+## Version 0.8.3-rc2-1
+
+* Improve installation wizard
+* Alter tables of pgsql (plugins & user_settings) to be consistent with mysql & sqlite3 schema
+* Many small fixes
+
 ## Version 0.8.3-beta-1
 
 * Add support for **PHP 8.4**
