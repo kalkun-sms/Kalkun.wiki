@@ -1,4 +1,4 @@
-## Version 0.8.3-rc2-1
+## Version 0.8.3-rc-2
 
 * Improve installation wizard
 * Alter tables of pgsql (plugins & user_settings) to be consistent with mysql & sqlite3 schema
