@@ -1,3 +1,8 @@
+## Version 0.8.3
+
+* Adding patches for dependencies (to support PHP 8.4)
+* other small changes
+
 ## Version 0.8.3-rc-2
 
 * Improve installation wizard
