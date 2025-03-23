@@ -1,3 +1,7 @@
+## Version 0.8.3.1
+
+* Only updated composer.json to allow usage of giggsey/libphonenumber-for-php v9.*
+
 ## Version 0.8.3
 
 * Adding patches for dependencies (to support PHP 8.4)
