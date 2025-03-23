@@ -1,3 +1,8 @@
+## 0.8.3.1 (released: 2025-03-23)
+
+* Only updated composer.json to allow usage of giggsey/libphonenumber-for-php v9.*
+* Detailed [Changelog](https://github.com/kalkun-sms/Kalkun/compare/v0.8.3...v0.8.3.1)
+
 ## 0.8.3 (released: 2025-03-03)
 
 * Detailed [Changelog](https://github.com/kalkun-sms/Kalkun/compare/v0.8.3-rc-2...v0.8.3)
