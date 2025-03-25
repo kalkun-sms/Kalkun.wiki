@@ -17,9 +17,9 @@ Kalkun is written in PHP, uses the CodeIgniter Framework and follow the MVC (Mod
 # Architecture
 General architecture is as follows:
 ```
-╔════════╗   ╔═══════════╗   ╔════════════╗   ╔═════════════╗
+╔═════╗   ╔═══════╗   ╔════════╗   ╔════════╗
 ║ Kalkun ║ ⟷ ║ DB Engine ║ ⟷ ║ Gammu-SMSD ║ ⟷ ║ Phone/Modem ║
-╚════════╝   ╚═══════════╝   ╚════════════╝   ╚═════════════╝
+╚═════╝   ╚═══════╝   ╚════════╝   ╚════════╝
 ```
 
 # Set the CodeIgnitter Environment
