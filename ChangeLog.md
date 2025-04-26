@@ -1,3 +1,8 @@
+## 0.8.3.2 (released: 2025-04-26)
+
+* Update jquery-validation & mitigate CVE-2025-3573
+* Detailed [Changelog](https://github.com/kalkun-sms/Kalkun/compare/v0.8.3.1...v0.8.3.2)
+
 ## 0.8.3.1 (released: 2025-03-23)
 
 * Only updated composer.json to allow usage of giggsey/libphonenumber-for-php v9.*
