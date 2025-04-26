@@ -1,4 +1,4 @@
-## 0.8.3.2 (released: 2025-04-26)
+## Version 0.8.3.2
 
 * Update jquery-validation & mitigate CVE-2025-3573
 
