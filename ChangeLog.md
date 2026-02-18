@@ -1,3 +1,11 @@
+## 0.8.4-beta-1 (released: 2026-02-18)
+
+* Add support for PHP 8.5
+* Add tests (PHP 5.6 to 8.5), move phpunit to separate vendor/ dir
+* Migrate from XHTML to valid HTML5
+* Add support for php-league-csv >= 9.27.0
+* Detailed [Changelog](https://github.com/kalkun-sms/Kalkun/compare/v0.8.3.2...v0.8.4-beta-1)
+
 ## 0.8.3.2 (released: 2025-04-26)
 
 * Update jquery-validation & mitigate CVE-2025-3573
