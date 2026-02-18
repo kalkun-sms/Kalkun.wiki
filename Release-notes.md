@@ -1,3 +1,9 @@
+## Version 0.8.4-beta-1
+
+* Add support for **PHP 8.5**
+* Add tests (PHP 5.6 to 8.5), move phpunit to separate vendor/ dir
+* Migrate from XHTML to valid **HTML5**
+
 ## Version 0.8.3.2
 
 * Update jquery-validation & mitigate CVE-2025-3573
