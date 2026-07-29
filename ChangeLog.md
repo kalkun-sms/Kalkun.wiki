@@ -1,3 +1,11 @@
+## 0.8.4 (released: 2026-07-29)
+
+* Validate HTML5 with 'current' version of vnu validator
+* Some HTML5 updates to fix errors reported by current version of vnu validator
+* Upload to Launchpad PPA using 'upload.ppa.launchpad.net' server
+* Update github actions dependencies
+* Add support for PhpUnit >= 12.5.21 & >= 13.1.5
+
 ## 0.8.4-beta-1 (released: 2026-02-18)
 
 * Add support for PHP 8.5
