@@ -1,4 +1,4 @@
-## 0.8.4.1
+## Version 0.8.4.1
 
 * Improve command execution safety in `sms_to_xmpp` & `external_script` plugins. Fixes CVE.
 * If you are using `external_script` plugin where your `intepreter_path` or `script_path` contain arguments, this will require that you rewrite the configuration of the plugin.
