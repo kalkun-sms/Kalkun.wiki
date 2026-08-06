@@ -1,4 +1,4 @@
-## 0.8.4.1 (released: 2026-07-29)
+## 0.8.4.1 (released: 2026-08-05)
 
 * Improve command execution safety in `sms_to_xmpp` & `external_script` plugins. Fixes CVE.
 
